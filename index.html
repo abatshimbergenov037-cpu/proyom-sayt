@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="kaa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1B1D1F">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Proyom">
+<title>Proyom</title>
+<meta name="claude:search" content="Door shop tool: a customer photographs a doorway, picks a door design and colour, sees the door set into the photo in perspective, gets an estimated price and sends the order by Telegram. Cabinets for seller, warehouse and admin with orders, catalog, stock and company settings. Door visualizer and configurator in Karakalpak, Russian and Uzbek.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, sure, shop-floor practical: a door seller's counter, not a tech demo
+   IDEA: the doorway is the page: one opening, one door, its label
+   PICTURE: the customer's own doorway photo with a drawn door (style x colour) set into it in perspective
+   COLOUR and TYPE: warm paper ground, graphite ink, walnut accent, dark top bar for the company name; Manrope (Latin+Cyrillic)
+   LAYOUT: top bar with role cabinet; one working column on phones, two columns from 900px */
+:root{color-scheme:light dark;--bg:light-dark(#F5F3EF,#141516);--card:light-dark(#FFFFFF,#1E2022);--ink:light-dark(#1B1D1F,#EEEAE4);--mute:light-dark(#5C5852,#ADA79F);--line:light-dark(#E4DFD7,#34373A);--leaf:light-dark(#EFE6DA,#3A332C);--acc:light-dark(#8A4B2A,#E0A27C);--accInk:light-dark(#FFFFFF,#2A160B);--accSoft:light-dark(#F6ECE5,#3A2A20);--warn:light-dark(#7A4300,#F0B868);--warnSoft:light-dark(#FFF2DF,#33260F);--bad:light-dark(#A3261E,#F28B82);--badSoft:light-dark(#FDE8E6,#391A18);--okc:light-dark(#1F6B3A,#7BD39B);--okSoft:light-dark(#E4F3E9,#15301F)}
+*{box-sizing:border-box;min-width:0}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+.spin{width:34px;height:34px;border:4px solid var(--line);border-top-color:var(--acc);border-radius:50%;margin:0 auto;animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){.spin{animation:none}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.15;text-wrap:balance}h1{font-size:clamp(26px,4vw,36px);font-weight:800}h2{font-size:21px;font-weight:800}h3{font-size:16px;font-weight:800}
+button,input,select,textarea{font:inherit;color:inherit}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px max(3vw,14px);background:#1B1D1F;color:#F3F0EA}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:19px;margin-right:auto;min-height:40px;letter-spacing:.01em}.logo img{height:36px;width:auto;max-width:180px;object-fit:contain;display:block}.logo svg{flex:none}
+.top .btn,.top .chip{background:transparent;color:#F3F0EA;border-color:#45484B}.top .btn:hover,.top .chip:hover{border-color:#8B8E91}
+.top .chip.on{background:#F3F0EA;color:#1B1D1F;border-color:#F3F0EA}
+.top select.i{background:#26292B;color:#F3F0EA;border-color:#45484B}.top .badge{background:#33363A;color:#F3F0EA}.top .tlab{color:#D3CFC8}
+.top :focus-visible{outline-color:#E0A27C}
+.wrap{max-width:1240px;margin:0 auto;padding:20px max(3vw,14px) 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);font-weight:700;font-size:15px;cursor:pointer;text-decoration:none;color:var(--ink)}
+.btn:hover{border-color:var(--mute)}.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:var(--accInk)}.btn.pri:hover{filter:brightness(1.08)}
+.btn.bad{color:var(--bad);border-color:var(--bad)}.btn.sm{min-height:36px;padding:0 12px;font-size:14px}.btn.full{width:100%}
+.btn svg{flex:none}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{min-height:40px;padding:0 13px;border-radius:9px;border:1.5px solid var(--line);background:var(--card);font-weight:600;font-size:14px;cursor:pointer}
+.chip.on{border:2px solid var(--acc);background:var(--accSoft);color:var(--acc);font-weight:800}
+.sw{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);cursor:pointer;padding:0}.sw.on{outline:3px solid var(--acc);outline-offset:2px}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700;color:var(--mute)}
+input.i,select.i,textarea.i{min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);padding:8px 12px;font-size:16px;font-weight:600;color:var(--ink);width:100%}
+textarea.i{min-height:76px;font-weight:500}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.cols{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:18px;align-items:start}
+.stack{display:flex;flex-direction:column;gap:14px}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.mute{color:var(--mute)}.sm{font-size:13px}.b{font-weight:800}.right{margin-left:auto}
+.badge{display:inline-block;padding:3px 10px;border-radius:12px;font-size:12px;font-weight:800;white-space:nowrap;background:var(--accSoft);color:var(--acc)}
+.badge.w{background:var(--warnSoft);color:var(--warn)}.badge.x{background:var(--badSoft);color:var(--bad)}.badge.o{background:var(--okSoft);color:var(--okc)}.badge.n{background:var(--line);color:var(--ink)}
+.msg{border-radius:10px;padding:10px 12px;font-size:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.msg.e{background:var(--badSoft);color:var(--bad)}.msg.w{background:var(--warnSoft);color:var(--warn)}.msg.k{background:var(--okSoft);color:var(--okc)}.msg.i{background:var(--accSoft);color:var(--ink)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.tab{min-height:42px;padding:0 14px;border-radius:10px;border:0;background:transparent;font-weight:700;cursor:pointer;color:var(--mute)}.tab.on{background:var(--ink);color:var(--bg)}
+.steps{display:flex;gap:6px;margin:4px 0 14px}.steps i{flex:1;height:4px;border-radius:2px;background:var(--line)}.steps i.on{background:var(--acc)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}th{text-align:left;font-size:12px;color:var(--mute);font-weight:700;padding:10px 8px;border-bottom:1px solid var(--line)}td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.low td{background:var(--warnSoft)}tr.neg td{background:var(--badSoft)}
+.shot{position:relative;border-radius:12px;overflow:hidden;background:var(--line);touch-action:none;user-select:none;-webkit-user-select:none}
+.shot img{display:block;width:100%;height:auto}.shot svg{position:absolute;inset:0;width:100%;height:100%}
+.shot canvas.lay{position:absolute;inset:0;width:100%;height:100%}
+.h{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:var(--acc);border:3px solid #fff;cursor:grab;padding:0;box-shadow:0 1px 4px #0006}
+.prog{height:8px;border-radius:4px;background:var(--line);overflow:hidden}.prog i{display:block;height:100%;background:var(--acc);transition:width .2s}
+.thumbs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}.thumbs button{flex:none;width:92px;border-radius:9px;border:2px solid var(--line);padding:0 0 4px;overflow:hidden;cursor:pointer;background:var(--card);display:flex;flex-direction:column;gap:2px;text-align:center}.thumbs button.on{border-color:var(--acc)}.thumbs .shot{border-radius:0}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;max-height:460px;overflow:auto;padding:2px}
+.mcard{display:flex;flex-direction:column;gap:1px;align-items:stretch;text-align:center;padding:4px 4px 6px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font-size:13px;line-height:1.25}
+.mcard img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:7px;background:var(--line);display:block;margin-bottom:3px}
+.mcard.on{border:2.5px solid var(--acc);background:var(--accSoft)}
+.mcard[hidden]{display:none}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;font-size:14px;margin:0}.kv dt{color:var(--mute)}.kv dd{margin:0;font-weight:700;text-align:right}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:50;max-width:min(560px,92vw);padding:12px 16px;border-radius:12px;background:var(--ink);color:var(--bg);font-weight:700;box-shadow:0 6px 24px #0004}
+.toast.bad{background:var(--bad);color:#fff}
+.ov{position:fixed;inset:0;z-index:40;background:#0008;display:grid;place-items:center;padding:16px}
+.dlg{width:min(560px,100%);max-height:90vh;overflow:auto}
+.bell{position:relative}.bell b{position:absolute;top:-4px;right:-4px;background:var(--acc);color:var(--accInk);border-radius:10px;font-size:11px;padding:1px 6px}
+.notes{position:absolute;right:max(3vw,14px);top:62px;width:min(380px,92vw);z-index:30;max-height:60vh;overflow:auto;color:var(--ink)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center;min-height:70vh}
+.fine{font-size:13px;color:var(--mute)}
+.mth{width:30px;height:40px;border-radius:4px;object-fit:cover;flex:none;background:var(--line)}
+details>summary{cursor:pointer;min-height:36px;display:flex;align-items:center}
+.mrow{border-top:1px solid var(--line);padding:4px 0}
+.msum{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;padding:4px 2px;border:0;background:none;text-align:start;cursor:pointer;color:var(--ink)}
+.mimg{width:42px;height:56px;object-fit:cover;border-radius:6px;background:var(--line);display:block;flex:none}.mrow.hid .mimg{opacity:.4}
+.mbody{padding:6px 0 14px}
+.crow{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,2fr) auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.cord{display:flex;flex-wrap:wrap;gap:6px}.cord .btn{min-height:38px;gap:6px}.csum{text-align:right;white-space:nowrap}
+.how{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px}
+@media(max-width:700px){.crow{grid-template-columns:minmax(0,1fr) auto}.cord{grid-column:1/-1;order:3}}
+.mline{display:flex;align-items:center;gap:10px}.mline .msum{flex:1;min-width:0}
+.pin{display:flex;align-items:center;gap:6px;flex:none}.pin .i{width:132px;text-align:right;font-weight:800;font-size:17px;padding-inline:10px}
+.pbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(16px,calc((100vw - 1180px)/2)) calc(10px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line);box-shadow:0 -6px 22px #0000001a}
+.pbar>div{display:flex;flex-direction:column;line-height:1.15;min-width:0}.pbar b{font-size:clamp(19px,5vw,24px);font-weight:800;white-space:nowrap}
+.pbar .btn{min-height:52px;padding:0 22px;flex:none}
+body:has(.pbar) .wrap{padding-bottom:110px}body:has(.pbar) .toast{bottom:96px}
+.logoPrev{display:inline-flex;align-items:center;gap:9px;background:#1B1D1F;color:#F3F0EA;padding:8px 14px;border-radius:10px;min-height:54px;font-weight:800}.logoPrev img{height:36px;max-width:180px;object-fit:contain}
+@media(max-width:900px){.cols,.hero{grid-template-columns:minmax(0,1fr)}.hero{min-height:0}}
+@media(max-width:600px){.g3{grid-template-columns:minmax(0,1fr)}table.st thead{display:none}table.st tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}table.st td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}table.st td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute);font-size:12px}.logo img{height:30px}}
+@media(max-width:600px){.g2m{grid-template-columns:minmax(0,1fr)}.top{position:static}}
+@media(pointer:coarse),(max-width:600px){.chip{min-height:44px}.btn.sm{min-height:44px;min-width:44px}input[type=checkbox],input[type=radio]{width:24px;height:24px}}
+body{padding-bottom:env(safe-area-inset-bottom)}
+@media(prefers-reduced-motion:reduce){.prog i{transition:none}}
+</style>
+</head>
+<body>
+<div id="app"><div class="wrap"><h1>Proyom</h1><p class="mute">Júklenip atır… · Загрузка… · Yuklanmoqda…</p></div></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+{
+/* ---------- i18n ---------- */
+const L={qq:{
+sum:'sum',login:'Kiriw',loginT:'Esikti úyińizde kóriń — ólshewden aldın',loginP:"Esik ornın (proyomdı) súwretke túsiriń — katalogtaǵı qálegen esikti qálegen reńde sol jerge qoyıp kóriń hám shamalı baxasın biliń.",
+tg:'Telegram arqalı kiriw',gg:'Google arqalı kiriw',demoNote:'Demo: kiriw imitaciya. Server akkaunt boyınsha róldi anıqlap, kerekli kabinetti ashadı.',
+pickAcc:'Akkaunttı tańlań',newClient:'Jańa klient',yourName:'Atıńız',enter:'Kiriw',blocked:'Akkaunt administrator tárepinen bloklanǵan',logout:'Shıǵıw',cabinet:'Kabinet',
+r_customer:'Klient',r_seller:'Satıwshı',r_warehouse:'Sklad',r_admin:'Administrator',r_superadmin:'Superadmin',
+newProject:'Jańa joba',myOrders:'Buyırtpalarım',step:'{0}-qádem, barlıǵı 3',s1:'Súwret hám ólshemler',s2:'Model hám komplektaciya',s3:'Kórinis hám buyırtpa',
+what:'Qanday esik?',ent:'Sirtqi esik',int:'Ishki esik',
+photo:'Esik ornınıń súwreti',addPhoto:'Súwret saylaw yamasa túsiriw',replace:'Súwretti almastırıw',removePh:'Súwretti alıp taslaw',noPhoto:'Súwretsiz de boladı — esikti ádettegi interyerde kórsetemiz.',corners:'4 noqattı esik ornınıń (proyomnıń) múyeshlerine súyreń. Klaviatura strelkaları saylanǵan noqattı jıljıtadı.',
+W:'Proyom eni, mm',H:'Proyom biyikligi, mm',Wall:'Diywal qalıńlıǵı, mm',approx:'Ólshemler shamalı — anıǵın ólshewshi aladı.',
+next:'Keyingi',back:'Artqa',
+model:'Model',searchModel:'Izlew: model atı yamasa kodı',noModels:'Bunday model tabılmadı',allSer:'Barlıǵı',
+cfg:'Qanatlar',single:'Bir qanatlı',half:'Bir yarım qanatlı',double:'Eki qanatlı',
+hinge:'Petlya tárepi',left:'Shep',right:'Oń',opening:'Ashılıwı',toYou:'Ózińizge qaray',away:'Ishke qaray',
+casing:'Nalichnik',cas0:'Joq',cas1:'Bir tárepten',cas2:'Eki tárepten',
+handle:'Tutqa reńi',lock:'Qulıp',extras:'Xızmetler',install:'Ornatıp beriw (montaj)',demount:'Eski esikti alıp taslaw',
+entIncl:'Sirtqi esikke korobka, tutqa, petlyalar hám standart qulıp kiredi.',
+check:'Tekseriw',allOk:'Hámmesi sáykes',estimate:'Shama menen',vatIn:'QQS {0}% ishinde',demoPrices:'Demo-baxalar logikanı tekseriw ushın, prays emas.',lines:'Baxa neden quralǵan',
+eNarrow:'Proyom tar: keminde {0} mm kerek',eWide:'Bir qanat {0} mm — júdá keń (eń kóbi {1} mm)',eWideAll:'Proyom júdá keń: eń kóbi {0} mm',eH:'Proyom biyikligi {0}–{1} mm aralıǵında bolıwı kerek',eWall:'Diywal qalıńlıǵın jazıń',eDbl:'Bul model eki qanatlı',eNoModel:'Modeldi tańlań',
+wNonStd:'Nestandart ólshem: baxası +{0}%, tayarlanıwı {1} kún',wDobor:'Diywal {0} mm, korobka {1} mm: dobor {2} mm qosıldı',wDoborBig:'Diywal júdá qalıń — dobordı ólshewshi anıqlaydı',wEntIn:'Sirtqi esik ádette sırtqa — ózińizge qaray ashıladı',w3h:'Polotno úlken: hár qanatqa 3 petlya',
+fDouble:'Eki qanatlı qılıw',fHalf:'Bir yarım qanatlı qılıw',fSingle:'Bir qanatlı qılıw',fOut:'Ózińizge qaray ashılsın',
+wish:'Tilekler',wishPh:'Mısalı: tutqa qara bolsın, keyingi hápte ornatıw kerek',
+viz:'Esikti súwretke qoyıw',vizing:'Esik súwretińizge qoyılıp atır…',stages:['Súwretti oqıymız','Proyomdı belgileymiz','Esikti perspektivaǵa salamız','Kóleńke qosamız'],
+like:'Usı model unadı',liked:'Model buyırtpa ushın tańlandı',compare:'Basqa model menen salıstırıw',pickCmp:'Salıstırıw ushın model tańlań',vizNote:"Kórinisi shamalı — ólshew emes. Reńi hám detalları ekranda azǵana basqasha bolıwı múmkin.",before:'Burın',after:'Keyin',variants:'Variantlar',dl:'Súwretti saqlaw',dlErr:'Bul brauzerde súwretti saqlap bolmadı — ekran súwretin alıń',
+measure:'Ólshemler',mNeed:'Ólshewshi kerek',mOk:'Ólshemlerdi tekserdim, olar anıq',contact:'Baylanıs',phone:'Telefon yamasa Telegram',address:'Mánzil',comment:'Kommentariy',pay:'Tólew',p_cash:'Naq',p_card:'Karta',p_nasiya:'Nasiya',nasiyaT:'Aldınnan {0}, qalǵanı {1} ay ishinde, ayına {2}',
+send:'Buyırtpa jiberiw',sent:'{0} buyırtpa jiberildi',fixFirst:'Aldın tekseriw qátelerin dúzetiń',needName:'Atıńızdı jazıń',
+st_new:'Jańa',st_assigned:'Bekitildi',st_in_work:'Islewde',st_measure:'Ólshew',st_quote_sent:'Usınıs jiberildi',st_agreed:'Kelisildi',st_production:'Komplektlewde',st_ready:'Ornatıwǵa tayın',st_done:'Juwmaqlandı',st_cancelled:'Biykar etildi',
+order:'Buyırtpa',orders:'Buyırtpalar',client:'Klient',seller:'Satıwshı',product:'Esik',total:'Summa',status:'Jaǵdayı',open:'Ashıw',empty:'Házirshe bos',history:'Tariyx',comments:'Kommentariyler',addComment:'Jazıw',internal:'Tek xızmetkerler ushın',
+cancel:'Buyırtpanı biykar etiw',accept:'Usınıstı qabıl etiw',quote:'Kommerciyalıq usınıs',qPrice:'Usınıs baxası, sum',disc:'Shegirme, %',sendQ:'Usınıs jiberiw',discReq:'{0}% artıq shegirmege administratordıń maqullawı kerek',discWait:'Shegirme maqullanıwın kútip tur',approveDisc:'Shegirmeni maqullaw',
+take:'Jumısqa alıw',toMeasure:'Ólshewdi belgilew',clientAgreed:'Klient kelisti',markReady:'Ornatıwǵa tayın',markDone:'Juwmaqlaw',unassigned:'Bekitilmegen',setSt:'Jaǵdayın ózgertiw',
+pick:'Komplektlep, skladtan shıǵarıw',pickList:'Komplektlewge',short:'Jetispeydi: {0}',reserved:'Buyırtpaǵa rezervlendi',stockCheck:'Skladta bar ma',factory:'Polotno zavodqa buyırtpa (nestandart)',
+users:'Paydalanıwshılar hám róller',catalog:'Katalog hám baxalar',settings:'Sazlawlar',audit:'Háreketler jurnalı',stock:'Sklad',search:'Izlew',invite:'Xızmetkerdi shaqırıw',name:'Atı',via:'Kiriw',roles:'Róller',block:'Bloklaw',unblock:'Bloktan shıǵarıw',active:'Aktiv',isBlocked:'Bloklanǵan',
+lastSuper:'Sońǵı superadmindi alıp taslawǵa bolmaydı',onlySuper:'Admin róllerin tek superadmin beredi',e403:'Bul háreketke huqıq joq (403)',
+item:'Pozitsiya',onHand:'Skladta',res:'Rezerv',avail:'Bar',min:'Min.',receipt:'Kiris',inventory:'Inventarizaciya',fact:'Fakt',moves:'Háreket',low:'Minimumnan tómen',all:'Barlıǵı',models:'Esikler',parts:'Detallar',
+serP:'Seriya boyınsha esik baxası, sum',modelP:"Modeller",partsP:'Detallar, sum',svcP:'Xızmetler, sum',
+frame:'Korobka komplekti',casingP:'Nalichnik, bir tárep',dobor:'Dobor {0} mm',hingeP:'Petlya',instI:'Ishki esik montajı, bir qanat',instE:'Sirtqi esik montajı',demP:'Eski esikti alıw',delivP:"Jetkizip beriw",
+c_chrome:'Xrom',c_black:'Qara mat',c_gold:'Altın reń',c_satin:'Satin nikel',
+l_magnit:'Magnitli jabıq',l_key:'Gilt penen',l_wc:'WC (sanuzel)',l_std:'Standart',l_digital:'Sanlı qulıp',
+nsPct:'Nestandart ólshemge qosımsha, %',nsDays:'Nestandart tayarlanıw, kún',discLimit:'Satıwshı shegirme limiti, %',vat:'QQS, %',round:'Baxanı dóńgelekletiw, sum',prepay:'Nasiya: aldınnan tólew, %',months:'Nasiya: ay sanı',boxI:'Ishki korobka tereńligi, mm',boxE:'Sirtqi korobka tereńligi, mm',tgTo:'Buyırtpa keletuǵın Telegram',
+saved:'Saqlandı',reset:'Demo-maǵlıwmatlardı qayta tiklew',resetQ:'Barlıq buyırtpalar, paydalanıwshılar hám qaldıqlar baslanǵısh halına qaytadı. Dawam etemiz be?',yes:'Awa',no:'Yaq',close:'Jabıw',notesT:'Xabarlamalar',noNotes:'Jańa xabarlama joq',
+nNew:'Jańa buyırtpa {0}',nAssigned:'Sizge {0} buyırtpa bekitildi',nStatus:'{0} buyırtpa: {1}',nDisc:'{0} buyırtpa: satıwshı {1}% shegirme soraydı',nLow:'Minimumnan tómen: {0}',nAgreed:'{0} buyırtpa kelisildi — komplekttı tayarlań',
+forClient:'Klient ushın joba',pc:'dana',kt:'komplekt',
+leafLine:'Esik «{0}» × {1}',nsLine:'Nestandart ólshem +{0}%',frameLine:'Korobka komplekti',casLine:'Nalichnik × {0} tárep',dobLine:'Dobor {0} mm × {1}',handleLine:'Tutqa · {0}',lockLine:'Qulıp · {0}',hingeLine:'Petlya × {0}',instLine:'Montaj',demLine:'Eski esikti alıw',delivLine:'Jetkizip beriw',free:'biypul',
+storage:'Brauzer maǵlıwmattı saqlamay atır: betti jańalasańız demo basınan baslanadı (yamasa súwret júdá úlken)',photoErr:'Bu súwret ashılmadı. JPG yamasa PNG sınap kóriń.',approxShort:'ólshewshi kerek',exactShort:'ólshemler tekserilgen',spec:'Specifikaciya',scheme:'Masshtablı sxema',std:'standart',nonstd:'nestandart',leaves:'Polotno',sizeL:'Ólshem',
+planNote:'Ústinen kórinis: tómende — siz turǵan tárep',
+roleChanged:'{0} paydalanıwshı rólleri: {1}',demoData:'Demo-maǵlıwmatlar: atlar hám qaldıqlar logikanı tekseriw ushın oylap tabılǵan.',dataLocal:'Demo maǵlıwmatları tek usı brauzerde saqlanadı.',
+tgSend:'Telegram arqalı jiberiw',loadErr:'Esikler dizimi júklenbedi. Internetti tekserip, betti jańalań.',models_n:'{0} model',series:'Seriya',type:'Túri',dims:'Ólshemleri',
+logIn:'Kiriw: ',logReg:'Jańa klient: ',logSeed:'Demo-maǵlıwmatlar jasaldı',
+finish:"Reńi",tryFin:"Basqa reńde kóriń",f_white:"Aq",f_ivory:"Pil súyegi",f_grey:"Aqshıl sur",f_graphite:"Grafit",f_black:"Qara",f_oak:"Emen",f_walnut:"Jańǵaq",f_wenge:"Venge",sy_flat:"Tegis",sy_p2:"Eki panel",sy_p4:"Klassik, 4 panel",sy_hg:"Kóldeneń fresa",sy_vg:"Tik fresa",sy_gs:"Shıyshe jolaq",sy_gt:"Joqarısı shıyshe",sy_arch:"Arka",sy_loft:"Loft, úlken shıyshe",sy_mflat:"Metall, tegis",sy_mpanel:"Metall, panelli",sy_mlines:"Metall, sızıqlar",sy_mvert:"Metall, tik jolaq",se_eco:"Ekonom",se_modern:"Modern",se_classic:"Klassik",se_loft:"Loft",se_metal:"Sirtqi esikler",style:"Dizayn",code:"Kod",price:"Baxası, sum",defFin:"Reńi (ádette)",mPhoto:"Súwret",mPhotoAdd:"Súwret qosıw",mPhotoRm:"Súwretti alıw",mPhotoNote:"Súwret qosılsa, sızılǵan esiktiń ornına sol qoyıladı. Esikti tuwrı aldınnan, korobkası menen túsirip, korobka shetinen kesiń. Reń tańlawı bul modelge kórsetilmeydi.",addModel:"Jańa model",delModel:"Óshiriw",delQ:"{0} modelin óshiremiz be?",hiddenM:"Klientke kórsetpew",finK:"Reń koefficienti (modeldiń óz reńine salıstırǵanda)",mustModel:"Hár túrde keminde bir model qalıwı kerek",usedHid:"Model buyırtpalarda bar — óshirilmedi, klientlerden jasırıldı",deleted:"Model óshirildi",dlHint:"Saqlaw ushın súwretti basıp turıń yamasa tómendegi túymeni basıń.",drawn:"sızılǵan úlgi",company:"Kompaniya",coName:"Kompaniya atı",coPhone:"Telefon",coCity:"Qala",logo:"Logotip",logoAdd:"Logotip júklew",logoRm:"Logotipti alıw",tgNote:"Bos bolsa, klient Telegramda chattı ózi tańlaydı.",coNote:"Atı, logotipi hám telefonı klientke kórinedi hám buyırtpa tekstine qosıladı.",connecting:"Ortaq bazaǵa jalǵanbaqta…",slowNet:"Baza házir juwap bermey tur. Internetti tekseriń — bet ózi qayta urınadı.",retry:"Qayta urınıw",live:"Ortaq baza",offline:"Baylanıs joq",joinT:"Xızmetkerler kabinetine kiriw",joinP:"Atıńızdı jazıń. Admin sizge rol bergennen keyin buyırtpalar menen sklad ashıladı.",joinOwnerP:"Siz bul programmanıń iyesisiz: barlıq huqıqlar sizde. Atıńızdı jazıń — ol buyırtpalar tariyxında kórinedi.",join:"Kiriw",pendingRole:"Admin sizge xızmetker rolin bergenshe klient kabineti ashıq.",initDb:"Bazanı baslaw",initDbP:"Ortaq baza ele bos. Baslasańız, katalog, bahalar hám sklad ádettegi maǵlıwmatlar menen toltırıladı — keyin ózgerte alasız.",dbEmptyStaff:"Ortaq baza ele baslanbaǵan. Onı programmanıń iyesi baslaydı.",cliStart:"Baslaw",cliP:"Atıńız hám telefonıńız buyırtpanı jibergende kerek boladı. Olar tek usı qurılmada saqlanadı.",storage2:"Brauzer maǵlıwmattı saqlamay atır: bet jabılsa, buyırtpalarıńız usı qurılmada qalmaydı. Telegram arqalı jiberiwdi umıtpań.",toShopT:"Buyırtpanı dúkanǵa jiberiń",toShopP:"Buyırtpa ele tek sizdiń telefonıńızda. Telegram arqalı jiberiń — xabardaǵı kod arqalı satıwshı onı bir basıwda bazaǵa qosadı hám siz benen baylanısadı.",tgDone:"Telegram arqalı jiberildi ✓ Satıwshı siz benen baylanısadı.",importTg:"Telegram'nan qosıw",importP:"Klienttiń Telegram'daǵı xabarın tolıq kóshirip, usı jerge qoyıń. Buyırtpa bahası házirgi katalog boyınsha qayta esaplanadı.",importBad:"Xabarda buyırtpa kodı tabılmadı. Xabardı tolıq kóshiriń.",importDup:"Bul buyırtpa aldın qosılǵan: {0}",imported:"Buyırtpa qosıldı: {0}",inviteStaffP:"Xızmetkerdi qosıw ushın: bul betti claude.ai'da ashıń → Share → onıń email'in Editor etip qosıń. Ol betti ashıp atın jazǵanda usı dizimde payda boladı — sonnan keyin oǵan rol beresiz.",saveErr:"Bazaǵa saqlanbadı: {0}",noRight:"Bazaǵa jazıwǵa huqıq joq — ózgeris saqlanbadı",dbFull:"Baza tolıp qaldı: {0}",priceNote:"Anıq baha ólshewden keyin aytıladı.",cliEst:"Klient kórgen baha",setupT:"Dúkanıńız haqqında",setupP:"Telefon hám qalanı jazıń — olar klientke kórinedi. Nomerdi qálegen túrde jaza beriń, ol ózi tuwrı túrge keledi.",saveBtn:"Saqlaw",laterBtn:"Keyin",pricesTab:"Baxalar",priceHint:"Baxanı jazıp, basqa jerge basıń — ol ózi saqlanadı.",clientsTab:"Klientler",newOrdT:"Jańa buyırtpa jazıw",newOrdP:"Klient telefon soqsa yamasa dúkanǵa kelse — atın hám buyırtpasın usı jerge jazıń. Baxası ózi esaplanadı.",cliName:"Klienttiń atı",cliTel:"Telefonı",needCliName:"Klienttiń atın jazıń",ordSaved:"Buyırtpa saqlandı: {0}",cliCount:"{0} buyırtpa",noClients:"Házirshe klient joq. Buyırtpa qosılǵanda klient bul jerde ózi payda boladı.",howT:"Qalay isleydi?",how1:"Klient saytta esikti tańlaydı hám buyırtpanı Telegram arqalı {0} adresine jiberedi.",how2:"Siz Telegram'daǵı sol xabardı tolıq kóshiresiz, «{0}» túymesin basıp, sol jerge qoyasız.",how3:"Klienttiń atı, telefonı hám buyırtpası ózi saqlanadı — «{0}» hám «{1}» betlerinde turadı.",how4:"Klient telefon soqsa yamasa dúkanǵa kelse — «{0}» túymesi menen ózińiz jazıp qoyıń.",gotIt:"Túsinikli"
+},ru:{
+sum:'сум',login:'Вход',loginT:'Увидьте дверь у себя дома — ещё до замера',loginP:"Сфотографируйте дверной проём — поставьте туда любую дверь из каталога в нужном цвете и узнайте ориентировочную цену.",
+tg:'Войти через Telegram',gg:'Войти через Google',demoNote:'Демо: вход имитируется. Сервер по аккаунту определяет роль и открывает нужный кабинет.',
+pickAcc:'Выберите аккаунт',newClient:'Новый клиент',yourName:'Ваше имя',enter:'Войти',blocked:'Аккаунт заблокирован администратором',logout:'Выйти',cabinet:'Кабинет',
+r_customer:'Клиент',r_seller:'Продавец',r_warehouse:'Склад',r_admin:'Администратор',r_superadmin:'Суперадмин',
+newProject:'Новый проект',myOrders:'Мои заказы',step:'Шаг {0} из 3',s1:'Фото и размеры',s2:'Модель и комплектация',s3:'Визуализация и заказ',
+what:'Какая дверь?',ent:'Входная дверь',int:'Межкомнатная дверь',
+photo:'Фото дверного проёма',addPhoto:'Выбрать или снять фото',replace:'Заменить фото',removePh:'Убрать фото',noPhoto:'Можно без фото — покажем дверь в типовом интерьере.',corners:'Перетащите 4 точки на углы проёма. Стрелки на клавиатуре двигают выбранную точку.',
+W:'Ширина проёма, мм',H:'Высота проёма, мм',Wall:'Толщина стены, мм',approx:'Размеры примерные — точные снимет замерщик.',
+next:'Дальше',back:'Назад',
+model:'Модель',searchModel:'Поиск: название или код модели',noModels:'Такой модели нет',allSer:'Все',
+cfg:'Створки',single:'Одностворчатая',half:'Полуторная',double:'Двустворчатая',
+hinge:'Сторона петель',left:'Слева',right:'Справа',opening:'Открывание',toYou:'На себя',away:'От себя',
+casing:'Наличник',cas0:'Нет',cas1:'С одной стороны',cas2:'С двух сторон',
+handle:'Цвет ручки',lock:'Замок',extras:'Услуги',install:'Установка (монтаж)',demount:'Демонтаж старой двери',
+entIncl:'Во входную дверь входят коробка, ручка, петли и стандартный замок.',
+check:'Проверка',allOk:'Всё совместимо',estimate:'Ориентировочно',vatIn:'в т.ч. НДС {0}%',demoPrices:'Демо-цены для проверки логики, не прайс.',lines:'Из чего цена',
+eNarrow:'Проём узкий: нужно не меньше {0} мм',eWide:'Створка {0} мм — слишком широкая (максимум {1} мм)',eWideAll:'Проём слишком широкий: максимум {0} мм',eH:'Высота проёма должна быть от {0} до {1} мм',eWall:'Укажите толщину стены',eDbl:'Эта модель двустворчатая',eNoModel:'Выберите модель',
+wNonStd:'Нестандартный размер: цена +{0}%, изготовление {1} дн.',wDobor:'Стена {0} мм, коробка {1} мм: добавлен добор {2} мм',wDoborBig:'Стена очень толстая — добор определит замерщик',wEntIn:'Входная дверь обычно открывается наружу — на себя',w3h:'Полотно большое: по 3 петли на створку',
+fDouble:'Сделать двустворчатой',fHalf:'Сделать полуторной',fSingle:'Сделать одностворчатой',fOut:'Открывание на себя',
+wish:'Пожелания',wishPh:'Например: ручка чёрная, установить на следующей неделе',
+viz:'Поставить дверь на фото',vizing:'Ставим дверь на ваше фото…',stages:['Читаем фото','Размечаем проём','Накладываем дверь в перспективе','Добавляем тень'],
+like:'Нравится эта модель',liked:'Модель выбрана для заказа',compare:'Сравнить с другой моделью',pickCmp:'Выберите модель для сравнения',vizNote:"Примерный вид — не замер. Цвет и детали на экране могут немного отличаться.",before:'До',after:'После',variants:'Варианты',dl:'Сохранить картинку',dlErr:'В этом браузере не удалось сохранить картинку — сделайте скриншот',
+measure:'Размеры',mNeed:'Нужен замер',mOk:'Я проверил размеры, они точные',contact:'Контакт',phone:'Телефон или Telegram',address:'Адрес',comment:'Комментарий',pay:'Оплата',p_cash:'Наличные',p_card:'Карта',p_nasiya:'Насия (рассрочка)',nasiyaT:'Сразу {0}, остальное за {1} мес., по {2} в месяц',
+send:'Отправить заказ',sent:'Заказ {0} отправлен',fixFirst:'Сначала исправьте ошибки проверки',needName:'Укажите имя',
+st_new:'Новый',st_assigned:'Назначен',st_in_work:'В работе',st_measure:'Замер',st_quote_sent:'КП отправлено',st_agreed:'Согласован',st_production:'Комплектация',st_ready:'Готов к установке',st_done:'Завершён',st_cancelled:'Отменён',
+order:'Заказ',orders:'Заказы',client:'Клиент',seller:'Продавец',product:'Дверь',total:'Сумма',status:'Статус',open:'Открыть',empty:'Пока пусто',history:'История',comments:'Комментарии',addComment:'Написать',internal:'Только для сотрудников',
+cancel:'Отменить заказ',accept:'Принять КП',quote:'Коммерческое предложение',qPrice:'Цена по КП, сум',disc:'Скидка, %',sendQ:'Отправить КП',discReq:'Скидка выше {0}% — нужно подтверждение администратора',discWait:'Ждёт подтверждения скидки',approveDisc:'Подтвердить скидку',
+take:'Взять в работу',toMeasure:'Назначить замер',clientAgreed:'Клиент согласился',markReady:'Готов к установке',markDone:'Завершить',unassigned:'Не распределён',setSt:'Сменить статус',
+pick:'Скомплектовать и списать',pickList:'К комплектации',short:'Не хватает: {0}',reserved:'Зарезервировано под заказ',stockCheck:'Наличие на складе',factory:'Полотно — заказ на заводе (нестандарт)',
+users:'Пользователи и роли',catalog:'Каталог и цены',settings:'Настройки',audit:'Журнал действий',stock:'Склад',search:'Поиск',invite:'Пригласить сотрудника',name:'Имя',via:'Вход',roles:'Роли',block:'Заблокировать',unblock:'Разблокировать',active:'Активен',isBlocked:'Заблокирован',
+lastSuper:'Нельзя снять последнего суперадмина',onlySuper:'Роли админа назначает только суперадмин',e403:'Нет прав на это действие (403)',
+item:'Позиция',onHand:'На складе',res:'Резерв',avail:'Доступно',min:'Мин.',receipt:'Приход',inventory:'Инвентаризация',fact:'Факт',moves:'Движение',low:'Ниже минимума',all:'Все',models:'Двери',parts:'Комплектующие',
+serP:'Цена двери по серии, сум',modelP:"Модели",partsP:'Комплектующие, сум',svcP:'Услуги, сум',
+frame:'Коробка (комплект)',casingP:'Наличник, одна сторона',dobor:'Добор {0} мм',hingeP:'Петля',instI:'Монтаж межкомнатной, за створку',instE:'Монтаж входной двери',demP:'Демонтаж старой двери',delivP:"Доставка",
+c_chrome:'Хром',c_black:'Чёрный матовый',c_gold:'Золото',c_satin:'Сатин никель',
+l_magnit:'Магнитная защёлка',l_key:'С ключом',l_wc:'WC (санузел)',l_std:'Стандартный',l_digital:'Электронный замок',
+nsPct:'Наценка за нестандарт, %',nsDays:'Срок нестандарта, дней',discLimit:'Лимит скидки продавца, %',vat:'НДС, %',round:'Округление цены, сум',prepay:'Насия: предоплата, %',months:'Насия: месяцев',boxI:'Глубина коробки межкомнатной, мм',boxE:'Глубина коробки входной, мм',tgTo:'Telegram для заказов',
+saved:'Сохранено',reset:'Сбросить демо-данные',resetQ:'Все заказы, пользователи и остатки вернутся к начальным. Продолжить?',yes:'Да',no:'Нет',close:'Закрыть',notesT:'Уведомления',noNotes:'Новых уведомлений нет',
+nNew:'Новый заказ {0}',nAssigned:'Вам назначен заказ {0}',nStatus:'Заказ {0}: {1}',nDisc:'Заказ {0}: продавец просит скидку {1}%',nLow:'Ниже минимума: {0}',nAgreed:'Заказ {0} согласован — подготовьте комплект',
+forClient:'Проект для клиента',pc:'шт',kt:'компл.',
+leafLine:'Дверь «{0}» × {1}',nsLine:'Нестандартный размер +{0}%',frameLine:'Коробка (комплект)',casLine:'Наличник × {0} стор.',dobLine:'Добор {0} мм × {1}',handleLine:'Ручка · {0}',lockLine:'Замок · {0}',hingeLine:'Петли × {0}',instLine:'Монтаж',demLine:'Демонтаж старой двери',delivLine:'Доставка',free:'бесплатно',
+storage:'Браузер не сохраняет данные: после перезагрузки демо начнётся заново (или фото слишком большое)',photoErr:'Это фото не открылось. Попробуйте JPG или PNG.',approxShort:'нужен замер',exactShort:'размеры проверены',spec:'Спецификация',scheme:'Схема в масштабе',std:'стандарт',nonstd:'нестандарт',leaves:'Полотно',sizeL:'Размер',
+planNote:'Вид сверху: внизу — сторона, где вы стоите',
+roleChanged:'Роли пользователя {0}: {1}',demoData:'Демо-данные: имена и остатки придуманы для проверки логики.',dataLocal:'Данные демо хранятся только в этом браузере.',
+tgSend:'Отправить в Telegram',loadErr:'Список дверей не загрузился. Проверьте интернет и обновите страницу.',models_n:'{0} моделей',series:'Серия',type:'Тип',dims:'Размеры',
+logIn:'Вход: ',logReg:'Регистрация клиента: ',logSeed:'Демо-данные созданы',
+finish:"Цвет / покрытие",tryFin:"Примерьте другой цвет",f_white:"Белый",f_ivory:"Слоновая кость",f_grey:"Светло-серый",f_graphite:"Графит",f_black:"Чёрный",f_oak:"Дуб",f_walnut:"Орех",f_wenge:"Венге",sy_flat:"Гладкая",sy_p2:"Две филёнки",sy_p4:"Классика, 4 филёнки",sy_hg:"Горизонтальная фрезеровка",sy_vg:"Вертикальная фрезеровка",sy_gs:"Стеклянная полоса",sy_gt:"Остеклённый верх",sy_arch:"Арка",sy_loft:"Лофт, большое стекло",sy_mflat:"Металл, гладкая",sy_mpanel:"Металл, панели",sy_mlines:"Металл, линии",sy_mvert:"Металл, вертикальная вставка",se_eco:"Эконом",se_modern:"Модерн",se_classic:"Классика",se_loft:"Лофт",se_metal:"Входные двери",style:"Дизайн",code:"Код",price:"Цена, сум",defFin:"Цвет по умолчанию",mPhoto:"Фото",mPhotoAdd:"Добавить фото",mPhotoRm:"Убрать фото",mPhotoNote:"Если добавить фото, оно заменит рисованную дверь. Снимайте дверь прямо, вместе с коробкой, и обрежьте по краю коробки. Выбор цвета для такой модели не показывается.",addModel:"Новая модель",delModel:"Удалить",delQ:"Удалить модель {0}?",hiddenM:"Скрыть от клиентов",finK:"Коэффициент цвета (к цвету модели по умолчанию)",mustModel:"В каждом типе должна остаться хотя бы одна модель",usedHid:"Модель есть в заказах — не удалена, скрыта от клиентов",deleted:"Модель удалена",dlHint:"Чтобы сохранить, нажмите на картинку и удерживайте или нажмите кнопку ниже.",drawn:"рисованный образец",company:"Компания",coName:"Название компании",coPhone:"Телефон",coCity:"Город",logo:"Логотип",logoAdd:"Загрузить логотип",logoRm:"Убрать логотип",tgNote:"Если пусто — клиент сам выберет чат в Telegram.",coNote:"Название, логотип и телефон видят клиенты, они попадают в текст заказа.",connecting:"Подключение к общей базе…",slowNet:"База пока не отвечает. Проверьте интернет — страница повторит сама.",retry:"Повторить",live:"Общая база",offline:"Нет связи",joinT:"Вход в кабинет сотрудников",joinP:"Напишите своё имя. Когда админ даст вам роль, откроются заказы и склад.",joinOwnerP:"Вы владелец программы: у вас все права. Напишите имя — оно будет видно в истории заказов.",join:"Войти",pendingRole:"Пока админ не дал вам роль сотрудника, открыт кабинет клиента.",initDb:"Создать базу",initDbP:"Общая база пока пуста. Если начать, каталог, цены и склад заполнятся стандартными данными — потом их можно изменить.",dbEmptyStaff:"Общая база ещё не создана. Её создаст владелец программы.",cliStart:"Начать",cliP:"Имя и телефон нужны, чтобы отправить заказ. Они хранятся только на этом устройстве.",storage2:"Браузер не сохраняет данные: после закрытия страницы заказы на этом устройстве пропадут. Не забудьте отправить их в Telegram.",toShopT:"Отправьте заказ в магазин",toShopP:"Заказ пока только на вашем телефоне. Отправьте его в Telegram — по коду в сообщении продавец добавит его в базу одним нажатием и свяжется с вами.",tgDone:"Отправлено в Telegram ✓ Продавец свяжется с вами.",importTg:"Добавить из Telegram",importP:"Скопируйте сообщение клиента из Telegram целиком и вставьте сюда. Цена пересчитается по текущему каталогу.",importBad:"В сообщении нет кода заказа. Скопируйте сообщение целиком.",importDup:"Этот заказ уже добавлен: {0}",imported:"Заказ добавлен: {0}",inviteStaffP:"Чтобы добавить сотрудника: откройте эту страницу на claude.ai → Share → добавьте его email как Editor. Когда он откроет страницу и впишет имя, он появится в этом списке — тогда дайте ему роль.",saveErr:"Не сохранилось в базе: {0}",noRight:"Нет прав на запись в базу — изменение не сохранено",dbFull:"База заполнена: {0}",priceNote:"Точную цену назовём после замера.",cliEst:"Цена, которую видел клиент",setupT:"О вашем магазине",setupP:"Укажите телефон и город — их увидят клиенты. Номер пишите как удобно, он сам приведётся к нужному виду.",saveBtn:"Сохранить",laterBtn:"Позже",pricesTab:"Цены",priceHint:"Впишите цену и нажмите в любом другом месте — она сохранится сама.",clientsTab:"Клиенты",newOrdT:"Записать новый заказ",newOrdP:"Если клиент позвонил или пришёл в магазин — запишите здесь его имя и заказ. Цена посчитается сама.",cliName:"Имя клиента",cliTel:"Телефон",needCliName:"Впишите имя клиента",ordSaved:"Заказ сохранён: {0}",cliCount:"заказов: {0}",noClients:"Пока клиентов нет. Как только появится заказ, клиент сам появится здесь.",howT:"Как это работает?",how1:"Клиент выбирает дверь на сайте и отправляет заказ в Telegram на {0}.",how2:"Вы копируете это сообщение из Telegram целиком, нажимаете «{0}» и вставляете его.",how3:"Имя клиента, телефон и заказ сохраняются сами — они на страницах «{0}» и «{1}».",how4:"Если клиент позвонил или пришёл в магазин — запишите его сами кнопкой «{0}».",gotIt:"Понятно"
+},uz:{
+sum:'soʻm',login:'Kirish',loginT:'Eshikni uyingizda koʻring — oʻlchovdan oldin',loginP:"Eshik oʻrnini suratga oling — katalogdagi istalgan eshikni kerakli rangda oʻsha joyga qoʻyib koʻring va taxminiy narxini biling.",
+tg:'Telegram orqali kirish',gg:'Google orqali kirish',demoNote:'Demo: kirish taqlid qilinadi. Server akkaunt boʻyicha rolni aniqlaydi va kerakli kabinetni ochadi.',
+pickAcc:'Akkauntni tanlang',newClient:'Yangi mijoz',yourName:'Ismingiz',enter:'Kirish',blocked:'Akkaunt administrator tomonidan bloklangan',logout:'Chiqish',cabinet:'Kabinet',
+r_customer:'Mijoz',r_seller:'Sotuvchi',r_warehouse:'Ombor',r_admin:'Administrator',r_superadmin:'Superadmin',
+newProject:'Yangi loyiha',myOrders:'Buyurtmalarim',step:'{0}-qadam, jami 3',s1:'Surat va oʻlchamlar',s2:'Model va komplektatsiya',s3:'Koʻrinish va buyurtma',
+what:'Qanday eshik?',ent:'Kirish eshigi',int:'Xona eshigi',
+photo:'Eshik oʻrni surati',addPhoto:'Surat tanlash yoki olish',replace:'Suratni almashtirish',removePh:'Suratni olib tashlash',noPhoto:'Suratsiz ham boʻladi — eshikni namunaviy interyerda koʻrsatamiz.',corners:'4 nuqtani eshik oʻrni (proyom) burchaklariga suring. Klaviatura strelkalari tanlangan nuqtani suradi.',
+W:'Proyom eni, mm',H:'Proyom balandligi, mm',Wall:'Devor qalinligi, mm',approx:'Oʻlchamlar taxminiy — aniqlarini oʻlchovchi oladi.',
+next:'Keyingi',back:'Orqaga',
+model:'Model',searchModel:'Qidiruv: model nomi yoki kodi',noModels:'Bunday model topilmadi',allSer:'Hammasi',
+cfg:'Tavaqalar',single:'Bir tavaqali',half:'Bir yarim tavaqali',double:'Ikki tavaqali',
+hinge:'Petlya tomoni',left:'Chap',right:'Oʻng',opening:'Ochilishi',toYou:'Oʻzingizga qarab',away:'Ichkariga qarab',
+casing:'Nalichnik',cas0:'Yoʻq',cas1:'Bir tomondan',cas2:'Ikki tomondan',
+handle:'Dastak rangi',lock:'Qulf',extras:'Xizmatlar',install:'Oʻrnatib berish (montaj)',demount:'Eski eshikni olib tashlash',
+entIncl:'Kirish eshigiga korobka, dastak, petlyalar va standart qulf kiradi.',
+check:'Tekshiruv',allOk:'Hammasi mos',estimate:'Taxminan',vatIn:'shu jumladan QQS {0}%',demoPrices:'Mantiqni tekshirish uchun demo-narxlar, prays emas.',lines:'Narx nimadan iborat',
+eNarrow:'Proyom tor: kamida {0} mm kerak',eWide:'Tavaqa {0} mm — juda keng (koʻpi bilan {1} mm)',eWideAll:'Proyom juda keng: koʻpi bilan {0} mm',eH:'Proyom balandligi {0}–{1} mm oraligʻida boʻlishi kerak',eWall:'Devor qalinligini kiriting',eDbl:'Bu model ikki tavaqali',eNoModel:'Modelni tanlang',
+wNonStd:'Nostandart oʻlcham: narx +{0}%, tayyorlash {1} kun',wDobor:'Devor {0} mm, korobka {1} mm: dobor {2} mm qoʻshildi',wDoborBig:'Devor juda qalin — doborni oʻlchovchi aniqlaydi',wEntIn:'Kirish eshigi odatda tashqariga — oʻzingizga qarab ochiladi',w3h:'Tavaqa katta: har biriga 3 ta petlya',
+fDouble:'Ikki tavaqali qilish',fHalf:'Bir yarim tavaqali qilish',fSingle:'Bir tavaqali qilish',fOut:'Oʻzingizga qarab ochilsin',
+wish:'Istaklar',wishPh:'Masalan: dastak qora boʻlsin, keyingi hafta oʻrnatish kerak',
+viz:'Eshikni suratga qoʻyish',vizing:'Eshik suratingizga qoʻyilmoqda…',stages:['Suratni oʻqiymiz','Proyomni belgilaymiz','Eshikni perspektivaga solamiz','Soya qoʻshamiz'],
+like:'Shu model yoqdi',liked:'Model buyurtma uchun tanlandi',compare:'Boshqa model bilan solishtirish',pickCmp:'Solishtirish uchun model tanlang',vizNote:"Taxminiy koʻrinish — oʻlchov emas. Rang va detallar ekranda biroz farq qilishi mumkin.",before:'Oldin',after:'Keyin',variants:'Variantlar',dl:'Rasmni saqlash',dlErr:'Bu brauzerda rasmni saqlab boʻlmadi — skrinshot oling',
+measure:'Oʻlchamlar',mNeed:'Oʻlchov kerak',mOk:'Oʻlchamlarni tekshirdim, ular aniq',contact:'Aloqa',phone:'Telefon yoki Telegram',address:'Manzil',comment:'Izoh',pay:'Toʻlov',p_cash:'Naqd',p_card:'Karta',p_nasiya:'Nasiya',nasiyaT:'Darhol {0}, qolgani {1} oy ichida, oyiga {2}',
+send:'Buyurtma yuborish',sent:'{0} buyurtma yuborildi',fixFirst:'Avval tekshiruv xatolarini tuzating',needName:'Ismni kiriting',
+st_new:'Yangi',st_assigned:'Biriktirildi',st_in_work:'Ishda',st_measure:'Oʻlchov',st_quote_sent:'Taklif yuborildi',st_agreed:'Kelishildi',st_production:'Komplektlanmoqda',st_ready:'Oʻrnatishga tayyor',st_done:'Yakunlandi',st_cancelled:'Bekor qilindi',
+order:'Buyurtma',orders:'Buyurtmalar',client:'Mijoz',seller:'Sotuvchi',product:'Eshik',total:'Summa',status:'Holat',open:'Ochish',empty:'Hozircha boʻsh',history:'Tarix',comments:'Izohlar',addComment:'Yozish',internal:'Faqat xodimlar uchun',
+cancel:'Buyurtmani bekor qilish',accept:'Taklifni qabul qilish',quote:'Tijorat taklifi',qPrice:'Taklif narxi, soʻm',disc:'Chegirma, %',sendQ:'Taklif yuborish',discReq:'{0}% dan yuqori chegirma — administrator tasdigʻi kerak',discWait:'Chegirma tasdigʻini kutmoqda',approveDisc:'Chegirmani tasdiqlash',
+take:'Ishga olish',toMeasure:'Oʻlchov belgilash',clientAgreed:'Mijoz rozi boʻldi',markReady:'Oʻrnatishga tayyor',markDone:'Yakunlash',unassigned:'Biriktirilmagan',setSt:'Holatni oʻzgartirish',
+pick:'Yigʻish va hisobdan chiqarish',pickList:'Yigʻishga',short:'Yetishmaydi: {0}',reserved:'Buyurtma uchun zaxiralandi',stockCheck:'Omborda borligi',factory:'Tavaqa — zavodga buyurtma (nostandart)',
+users:'Foydalanuvchilar va rollar',catalog:'Katalog va narxlar',settings:'Sozlamalar',audit:'Harakatlar jurnali',stock:'Ombor',search:'Qidiruv',invite:'Xodimni taklif qilish',name:'Ism',via:'Kirish',roles:'Rollar',block:'Bloklash',unblock:'Blokdan chiqarish',active:'Faol',isBlocked:'Bloklangan',
+lastSuper:'Oxirgi superadminni olib boʻlmaydi',onlySuper:'Admin rollarini faqat superadmin beradi',e403:'Bu amal uchun huquq yoʻq (403)',
+item:'Pozitsiya',onHand:'Omborda',res:'Zaxira',avail:'Mavjud',min:'Min.',receipt:'Kirim',inventory:'Inventarizatsiya',fact:'Fakt',moves:'Harakat',low:'Minimumdan past',all:'Hammasi',models:'Eshiklar',parts:'Butlovchilar',
+serP:'Seriya boʻyicha eshik narxi, soʻm',modelP:"Modellar",partsP:'Butlovchilar, soʻm',svcP:'Xizmatlar, soʻm',
+frame:'Korobka (komplekt)',casingP:'Nalichnik, bir tomon',dobor:'Dobor {0} mm',hingeP:'Petlya',instI:'Xona eshigi montaji, tavaqa uchun',instE:'Kirish eshigi montaji',demP:'Eski eshikni olib tashlash',delivP:"Yetkazib berish",
+c_chrome:'Xrom',c_black:'Qora mat',c_gold:'Oltin',c_satin:'Satin nikel',
+l_magnit:'Magnitli zashyolka',l_key:'Kalit bilan',l_wc:'WC (sanuzel)',l_std:'Standart',l_digital:'Elektron qulf',
+nsPct:'Nostandart uchun ustama, %',nsDays:'Nostandart muddati, kun',discLimit:'Sotuvchi chegirma limiti, %',vat:'QQS, %',round:'Narxni yaxlitlash, soʻm',prepay:'Nasiya: oldindan toʻlov, %',months:'Nasiya: oylar soni',boxI:'Xona eshigi korobkasi chuqurligi, mm',boxE:'Kirish eshigi korobkasi chuqurligi, mm',tgTo:'Buyurtmalar uchun Telegram',
+saved:'Saqlandi',reset:'Demo-maʼlumotlarni tiklash',resetQ:'Barcha buyurtmalar, foydalanuvchilar va qoldiqlar boshlangʻich holatga qaytadi. Davom etamizmi?',yes:'Ha',no:'Yoʻq',close:'Yopish',notesT:'Bildirishnomalar',noNotes:'Yangi bildirishnomalar yoʻq',
+nNew:'Yangi buyurtma {0}',nAssigned:'Sizga {0} buyurtma biriktirildi',nStatus:'{0} buyurtma: {1}',nDisc:'{0} buyurtma: sotuvchi {1}% chegirma soʻramoqda',nLow:'Minimumdan past: {0}',nAgreed:'{0} buyurtma kelishildi — komplektni tayyorlang',
+forClient:'Mijoz uchun loyiha',pc:'dona',kt:'komplekt',
+leafLine:'Eshik «{0}» × {1}',nsLine:'Nostandart oʻlcham +{0}%',frameLine:'Korobka (komplekt)',casLine:'Nalichnik × {0} tomon',dobLine:'Dobor {0} mm × {1}',handleLine:'Dastak · {0}',lockLine:'Qulf · {0}',hingeLine:'Petlya × {0}',instLine:'Montaj',demLine:'Eski eshikni olib tashlash',delivLine:'Yetkazib berish',free:'bepul',
+storage:'Brauzer maʼlumotni saqlamayapti: qayta yuklanganda demo boshidan boshlanadi (yoki surat juda katta)',photoErr:'Bu surat ochilmadi. JPG yoki PNG sinab koʻring.',approxShort:'oʻlchov kerak',exactShort:'oʻlchamlar tekshirilgan',spec:'Spetsifikatsiya',scheme:'Masshtabli sxema',std:'standart',nonstd:'nostandart',leaves:'Tavaqa',sizeL:'Oʻlcham',
+planNote:'Yuqoridan koʻrinish: pastda — siz turgan tomon',
+roleChanged:'{0} foydalanuvchi rollari: {1}',demoData:'Demo-maʼlumotlar: ismlar va qoldiqlar mantiqni tekshirish uchun oʻylab topilgan.',dataLocal:'Demo maʼlumotlari faqat shu brauzerda saqlanadi.',
+tgSend:'Telegram orqali yuborish',loadErr:'Eshiklar roʻyxati yuklanmadi. Internetni tekshirib, sahifani yangilang.',models_n:'{0} ta model',series:'Seriya',type:'Turi',dims:'Oʻlchamlari',
+logIn:'Kirish: ',logReg:'Yangi mijoz: ',logSeed:'Demo-maʼlumotlar yaratildi',
+finish:"Rangi",tryFin:"Boshqa rangda koʻring",f_white:"Oq",f_ivory:"Fil suyagi",f_grey:"Och kulrang",f_graphite:"Grafit",f_black:"Qora",f_oak:"Eman",f_walnut:"Yongʻoq",f_wenge:"Venge",sy_flat:"Silliq",sy_p2:"Ikki panel",sy_p4:"Klassik, 4 panel",sy_hg:"Gorizontal frezer",sy_vg:"Vertikal frezer",sy_gs:"Shisha chiziq",sy_gt:"Yuqorisi shisha",sy_arch:"Arka",sy_loft:"Loft, katta shisha",sy_mflat:"Metall, silliq",sy_mpanel:"Metall, panelli",sy_mlines:"Metall, chiziqlar",sy_mvert:"Metall, vertikal chiziq",se_eco:"Ekonom",se_modern:"Modern",se_classic:"Klassik",se_loft:"Loft",se_metal:"Kirish eshiklari",style:"Dizayn",code:"Kod",price:"Narxi, soʻm",defFin:"Asosiy rang",mPhoto:"Rasm",mPhotoAdd:"Rasm qoʻshish",mPhotoRm:"Rasmni olib tashlash",mPhotoNote:"Rasm qoʻshilsa, chizilgan eshik oʻrniga u qoʻyiladi. Eshikni toʻgʻri oldidan, korobkasi bilan suratga olib, korobka chetidan qirqing. Bu model uchun rang tanlash koʻrsatilmaydi.",addModel:"Yangi model",delModel:"Oʻchirish",delQ:"{0} modelini oʻchiramizmi?",hiddenM:"Mijozlarga koʻrsatmaslik",finK:"Rang koeffitsiyenti (modelning asosiy rangiga nisbatan)",mustModel:"Har bir turda kamida bitta model qolishi kerak",usedHid:"Model buyurtmalarda bor — oʻchirilmadi, mijozlardan yashirildi",deleted:"Model oʻchirildi",dlHint:"Saqlash uchun rasmni bosib turing yoki pastdagi tugmani bosing.",drawn:"chizilgan namuna",company:"Kompaniya",coName:"Kompaniya nomi",coPhone:"Telefon",coCity:"Shahar",logo:"Logotip",logoAdd:"Logotip yuklash",logoRm:"Logotipni olib tashlash",tgNote:"Boʻsh boʻlsa, mijoz Telegramda chatni oʻzi tanlaydi.",coNote:"Nomi, logotipi va telefonini mijozlar koʻradi, ular buyurtma matniga qoʻshiladi.",connecting:"Umumiy bazaga ulanmoqda…",slowNet:"Baza hozircha javob bermayapti. Internetni tekshiring — sahifa oʻzi qayta urinadi.",retry:"Qayta urinish",live:"Umumiy baza",offline:"Aloqa yoʻq",joinT:"Xodimlar kabinetiga kirish",joinP:"Ismingizni yozing. Admin sizga rol bergach, buyurtmalar va ombor ochiladi.",joinOwnerP:"Siz dastur egasisiz: barcha huquqlar sizda. Ismingizni yozing — u buyurtmalar tarixida koʻrinadi.",join:"Kirish",pendingRole:"Admin sizga xodim rolini bergunicha mijoz kabineti ochiq.",initDb:"Bazani boshlash",initDbP:"Umumiy baza hozircha boʻsh. Boshlasangiz, katalog, narxlar va ombor standart maʼlumotlar bilan toʻldiriladi — keyin oʻzgartirishingiz mumkin.",dbEmptyStaff:"Umumiy baza hali boshlanmagan. Uni dastur egasi boshlaydi.",cliStart:"Boshlash",cliP:"Ism va telefon buyurtma yuborish uchun kerak. Ular faqat shu qurilmada saqlanadi.",storage2:"Brauzer maʼlumotni saqlamayapti: sahifa yopilsa, buyurtmalaringiz shu qurilmada qolmaydi. Telegram orqali yuborishni unutmang.",toShopT:"Buyurtmani doʻkonga yuboring",toShopP:"Buyurtma hozircha faqat telefoningizda. Telegram orqali yuboring — xabardagi kod orqali sotuvchi uni bir bosishda bazaga qoʻshadi va siz bilan bogʻlanadi.",tgDone:"Telegram orqali yuborildi ✓ Sotuvchi siz bilan bogʻlanadi.",importTg:"Telegramdan qoʻshish",importP:"Mijozning Telegramdagi xabarini toʻliq nusxalab, shu yerga qoʻying. Narx hozirgi katalog boʻyicha qayta hisoblanadi.",importBad:"Xabarda buyurtma kodi topilmadi. Xabarni toʻliq nusxalang.",importDup:"Bu buyurtma avval qoʻshilgan: {0}",imported:"Buyurtma qoʻshildi: {0}",inviteStaffP:"Xodim qoʻshish uchun: bu sahifani claude.ai'da oching → Share → uning emailini Editor sifatida qoʻshing. U sahifani ochib ismini yozganda shu roʻyxatda paydo boʻladi — keyin unga rol berasiz.",saveErr:"Bazaga saqlanmadi: {0}",noRight:"Bazaga yozishga huquq yoʻq — oʻzgarish saqlanmadi",dbFull:"Baza toʻldi: {0}",priceNote:"Aniq narx oʻlchovdan keyin aytiladi.",cliEst:"Mijoz koʻrgan narx",setupT:"Doʻkoningiz haqida",setupP:"Telefon va shaharni yozing — ularni mijozlar koʻradi. Raqamni istalgan koʻrinishda yozavering, u oʻzi toʻgʻri koʻrinishga keladi.",saveBtn:"Saqlash",laterBtn:"Keyinroq",pricesTab:"Narxlar",priceHint:"Narxni yozib, boshqa joyga bosing — u oʻzi saqlanadi.",clientsTab:"Mijozlar",newOrdT:"Yangi buyurtma yozish",newOrdP:"Mijoz qoʻngʻiroq qilsa yoki doʻkonga kelsa — ismi va buyurtmasini shu yerga yozing. Narxi oʻzi hisoblanadi.",cliName:"Mijozning ismi",cliTel:"Telefoni",needCliName:"Mijozning ismini yozing",ordSaved:"Buyurtma saqlandi: {0}",cliCount:"{0} ta buyurtma",noClients:"Hozircha mijoz yoʻq. Buyurtma qoʻshilganda mijoz shu yerda oʻzi paydo boʻladi.",howT:"Qanday ishlaydi?",how1:"Mijoz saytda eshikni tanlaydi va buyurtmani Telegram orqali {0} manziliga yuboradi.",how2:"Siz Telegramdagi oʻsha xabarni toʻliq koʻchirasiz, «{0}» tugmasini bosib, oʻsha joyga qoʻyasiz.",how3:"Mijozning ismi, telefoni va buyurtmasi oʻzi saqlanadi — «{0}» va «{1}» sahifalarida turadi.",how4:"Mijoz qoʻngʻiroq qilsa yoki doʻkonga kelsa — «{0}» tugmasi bilan oʻzingiz yozib qoʻying.",gotIt:"Tushunarli"
+}};
+const LANGS=[['qq','QQ'],['ru','RU'],['uz','UZ']];
+/* ---------- catalog vocabulary: colours, designs, series ---------- */
+const FIN=[{id:'white',hex:'#F3F1EC'},{id:'ivory',hex:'#ECE2CC'},{id:'grey',hex:'#BFC2C3'},{id:'graphite',hex:'#4B4F53'},{id:'black',hex:'#2A2B2D'},{id:'oak',hex:'#C29A64',wood:1},{id:'walnut',hex:'#7B5236',wood:1},{id:'wenge',hex:'#45322A',wood:1}];
+const STY={int:['flat','p2','p4','hg','vg','gs','gt','arch','loft'],ent:['mflat','mpanel','mlines','mvert']};
+const SER=['eco','modern','classic','loft','metal'];
+const HC=[{id:'chrome',hex:'#BFC6CA'},{id:'black',hex:'#2B2A29'},{id:'gold',hex:'#C9A34E'},{id:'satin',hex:'#A9A59C'}];
+/* ---------- state ---------- */
+const KEY='proyom-demo-v1',ROLES=['superadmin','admin','seller','warehouse','customer'];
+const STS=['new','assigned','in_work','measure','quote_sent','agreed','production','ready','done','cancelled'];
+let S=null,HERO=null,ROOMCV=null,ROOMURL='';
+const V0=()=>({tab:null,step:1,draft:null,order:null,q:'',filter:'all',modal:null,notesOpen:false,busy:null,ba:50,mser:'all',mq:'',mtype:'int',mopen:null});
+let V=V0();
+// demo: opened outside Claude, all data in this browser · wait: asking Claude who is viewing
+// staff: may write the shared database · client: anyone else; their orders reach the shop through Telegram
+const INC=!!(window.claude&&window.claude.use),PREF='proyom-pref-v1',CKEY='proyom-client-v1',PUBC='proyom-pub-v1';
+const SHOP0={"set":{"boxE":100,"boxI":75,"city":"нукус","co":"Proyom","discLimit":10,"logo":null,"months":6,"nsDays":12,"nsPct":25,"phone":"+998 91 274 33 77","prepay":30,"round":1000,"tg":"@Abatdoor","vat":12},"cat":{"fk":{"black":1.1,"graphite":1.1,"grey":1.05,"ivory":1,"oak":1.15,"walnut":1.2,"wenge":1.2,"white":1},"handles":{"black":150000,"chrome":120000,"gold":190000,"satin":130000},"locks":{"digital":2900000,"key":160000,"magnit":95000,"std":0,"wc":120000},"models":[{"code":"D-101","fin":"white","hid":false,"id":1,"photo":null,"price":950000,"pv":0,"ser":"eco","style":"p2","type":"int"},{"code":"D-102","fin":"grey","hid":false,"id":2,"photo":null,"price":1200000,"pv":0,"ser":"modern","style":"hg","type":"int"},{"code":"D-103","fin":"oak","hid":false,"id":3,"photo":null,"price":1350000,"pv":0,"ser":"modern","style":"vg","type":"int"},{"code":"D-104","fin":"ivory","hid":false,"id":4,"photo":null,"price":1450000,"pv":0,"ser":"classic","style":"p4","type":"int"},{"code":"D-105","fin":"white","hid":false,"id":5,"photo":null,"price":1600000,"pv":0,"ser":"classic","style":"arch","type":"int"},{"code":"D-106","fin":"graphite","hid":false,"id":6,"photo":null,"price":1250000,"pv":0,"ser":"modern","style":"p2","type":"int"},{"code":"D-107","fin":"walnut","hid":false,"id":7,"photo":null,"price":1500000,"pv":0,"ser":"modern","style":"gs","type":"int"},{"code":"D-108","fin":"white","hid":false,"id":8,"photo":null,"price":1550000,"pv":0,"ser":"classic","style":"gt","type":"int"},{"code":"D-109","fin":"black","hid":false,"id":9,"photo":null,"price":2100000,"pv":0,"ser":"loft","style":"loft","type":"int"},{"code":"D-110","fin":"wenge","hid":false,"id":10,"photo":null,"price":1050000,"pv":0,"ser":"eco","style":"flat","type":"int"},{"code":"F-211","fin":"walnut","hid":false,"id":11,"photo":null,"price":4200000,"pv":0,"ser":"metal","style":"mpanel","type":"ent"},{"code":"F-212","fin":"graphite","hid":false,"id":12,"photo":null,"price":3800000,"pv":0,"ser":"metal","style":"mflat","type":"ent"},{"code":"F-213","fin":"black","hid":false,"id":13,"photo":null,"price":4500000,"pv":0,"ser":"metal","style":"mlines","type":"ent"},{"code":"F-214","fin":"grey","hid":false,"id":14,"photo":null,"price":4400000,"pv":0,"ser":"metal","style":"mvert","type":"ent"},{"code":"D-116","fin":"white","hid":false,"id":16,"photo":null,"price":1200000,"pv":0,"ser":"modern","style":"flat","type":"int"}],"parts":{"casing":190000,"d100":150000,"d150":210000,"d200":270000,"frame":380000,"hinge":45000},"svc":{"deliv":0,"dem":120000,"instE":450000,"instI":250000}},"nid":16};
+let MODE=INC?'wait':'site',DB=null,AST=null,ME=null,HOTV=null,SLOW=false,PUBNONE=false,HOLD=false;
+const lsGet=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
+const kid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const now=()=>{const d=new Date();return d.toLocaleDateString('ru-RU')+' '+d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})};
+const D=()=>(S&&L[S.lang])||L.qq;
+const t=(k,...a)=>{let s=D()[k];if(s==null)s=L.qq[k];if(s==null)s=k;if(typeof s==='string')a.forEach((v,i)=>{s=s.split('{'+i+'}').join(v)});return s};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nf=n=>Math.round(+n||0).toLocaleString('ru-RU').replace(/\s/g,' ');
+const digits=v=>{const d=String(v??'').replace(/\D/g,'');return d?+d:NaN};
+const money=n=>Math.round(n).toLocaleString('ru-RU').replace(/\s|,/g,' ')+' '+t('sum');
+const num=(n,d=2)=>(Math.round(n*10**d)/10**d).toLocaleString('ru-RU');
+const coName=()=>(S&&S.set.co)||'Proyom';
+const item=n=>S.cat.models.find(m=>m.id===+n);
+const ofType=(tp,all)=>S.cat.models.filter(m=>m.type===tp&&(all||!m.hid));
+const serName=k=>t('se_'+k);
+const mName=it=>it?it.code+' · '+t('sy_'+it.style):'—';
+const fin=id=>FIN.find(f=>f.id===id)||FIN[0];
+const finFor=(it,f)=>it.photo?it.fin:f;
+// a model's price is for its own colour; other colours scale by their coefficient
+const priceOf=(it,f)=>{if(!it)return 0;if(it.photo)return it.price;const k=S.cat.fk,r=(k[f||it.fin]||1)/(k[it.fin]||1);return Math.round(it.price*r/1000)*1000};
+function base(){
+  const M=(id,code,type,ser,style,fin,price)=>({id,code,type,ser,style,fin,price,photo:null,pv:0,hid:false});
+  const cat={models:[M(1,'D-101','int','eco','flat','white',950000),M(2,'D-102','int','modern','hg','grey',1200000),M(3,'D-103','int','modern','vg','oak',1350000),M(4,'D-104','int','classic','p4','ivory',1450000),M(5,'D-105','int','classic','arch','white',1600000),
+      M(6,'D-106','int','modern','p2','graphite',1250000),M(7,'D-107','int','modern','gs','walnut',1500000),M(8,'D-108','int','classic','gt','white',1550000),M(9,'D-109','int','loft','loft','black',2100000),M(10,'D-110','int','eco','flat','wenge',1050000),
+      M(11,'F-211','ent','metal','mpanel','walnut',4200000),M(12,'F-212','ent','metal','mflat','graphite',3800000),M(13,'F-213','ent','metal','mlines','black',4500000),M(14,'F-214','ent','metal','mvert','grey',4400000)],
+    fk:{white:1,ivory:1,grey:1.05,graphite:1.1,black:1.1,oak:1.15,walnut:1.2,wenge:1.2},
+    parts:{frame:380000,casing:190000,d100:150000,d150:210000,d200:270000,hinge:45000},
+    handles:{chrome:120000,black:150000,gold:190000,satin:130000},
+    locks:{magnit:95000,key:160000,wc:120000,std:0,digital:2900000},
+    svc:{instI:250000,instE:450000,dem:120000,deliv:0}};
+  const stock={};
+  cat.models.forEach(m=>{stock['m:'+m.id]={q:m.id%5===0?1:m.type==='ent'?m.id%3+2:m.id%4+3,r:0,min:2}});
+  Object.assign(stock,{'k:frame':{q:40,r:0,min:10},'k:casing':{q:90,r:0,min:20},'k:d100':{q:30,r:0,min:6},'k:d150':{q:22,r:0,min:6},'k:d200':{q:16,r:0,min:6},'k:hinge':{q:220,r:0,min:40},
+    'h:chrome':{q:40,r:0,min:8},'h:black':{q:28,r:0,min:8},'h:gold':{q:6,r:0,min:8},'h:satin':{q:18,r:0,min:8},'l:magnit':{q:40,r:0,min:8},'l:key':{q:24,r:0,min:6},'l:wc':{q:14,r:0,min:5},'l:digital':{q:4,r:0,min:3}});
+  return{nid:15,cat,stock,set:{co:'Proyom',phone:'',city:'',logo:null,tg:'',nsPct:25,nsDays:12,discLimit:10,vat:12,round:1000,prepay:30,months:6,boxI:75,boxE:100}}}
+function seed(){
+  S={lang:(S&&S.lang)||'qq',me:null,cab:null,seq:1002,...base(),
+    users:[
+      {id:'u1',name:'Sardor Rahimov',contact:'@sardor_r',via:'Telegram',roles:['customer'],bl:false},
+      {id:'u2',name:'Madina Yusupova',contact:'@madina_y',via:'Telegram',roles:['customer'],bl:false},
+      {id:'u3',name:'Rustam Aliyev',contact:'rustam@proyom.demo',via:'Google',roles:['seller'],bl:false},
+      {id:'u4',name:'Dilnoza Karimova',contact:'@dilnoza_k',via:'Telegram',roles:['seller'],bl:false},
+      {id:'u5',name:'Jasur Tursunov',contact:'@jasur_t',via:'Telegram',roles:['warehouse'],bl:false},
+      {id:'u6',name:'Kamola Nazarova',contact:'kamola@proyom.demo',via:'Email',roles:['admin'],bl:false},
+      {id:'u7',name:'Bekzod Ismoilov',contact:'bekzod@proyom.demo',via:'Email',roles:['superadmin','seller'],bl:false}],
+    orders:[],moves:[],audit:[],notes:[]};
+  const d1=newDraft('ent');setModel(d1,11);Object.assign(d1,{W:1000,H:2090,wall:200,cas:1,lock:'digital',pay:'nasiya',contactName:'Sardor Rahimov',contactTel:'@sardor_r',address:'Amir Temur, 25'});
+  const d2=newDraft('int');setModel(d2,3);Object.assign(d2,{W:870,H:2040,wall:100,handle:'black',contactName:'Madina Yusupova',contactTel:'@madina_y',address:'Navoiy, 12'});
+  S.orders.push(mkOrder(d1,'u1','PR-1001','in_work','u3'),mkOrder(d2,'u2','PR-1002','new',null));
+  S.audit.push({at:now(),who:'—',txt:t('logSeed')});
+}
+// the shop without demo people or orders: what a new shared database starts from
+function blank(lang){S={lang:lang||'qq',me:null,cab:null,seq:1000,...base(),users:[],orders:[],moves:[],audit:[],notes:[]}}
+function load(){try{const r=localStorage.getItem(KEY);if(r){S=JSON.parse(r);S.cat.models.forEach(m=>{if(!S.stock['m:'+m.id])S.stock['m:'+m.id]={q:0,r:0,min:2}});return}}catch(e){}seed()}
+let warned=false;
+function save(){
+  if(MODE==='staff'){lsSet(PREF,{lang:S.lang,cab:S.cab});push();return}
+  if(MODE==='client'){if(!lsSet(CKEY,{lang:S.lang,u:S.users[0]||null,orders:S.orders})&&!warned){warned=true;toast(t('storage2'),true)}return}
+  if(MODE!=='demo'){lsSet(PREF,{lang:S.lang});return}
+  try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){if(!warned){warned=true;toast(t('storage'),true)}}}
+/* ---------- shared database: every document the shop keeps, mirrored both ways ---------- */
+const stab=v=>v===null||v===undefined?'null':typeof v!=='object'?JSON.stringify(v):Array.isArray(v)?'['+v.map(stab).join(',')+']':'{'+Object.keys(v).filter(k=>v[k]!==undefined).sort().map(k=>JSON.stringify(k)+':'+stab(v[k])).join(',')+'}';
+const clone=v=>JSON.parse(JSON.stringify(v));
+const COLLS=['stock','orders','people','moves','audit','notes'],PERSON=['name','contact','via','roles','bl','seen'];
+const ordNo=o=>+((String(o.id).match(/\d+/)||[0])[0]);
+function docsOf(){const m={'pub/shop':{set:S.set,cat:S.cat,nid:S.nid}};
+  Object.keys(S.stock).forEach(k=>m['stock/'+k]=S.stock[k]);
+  S.orders.forEach(o=>m['orders/'+o.id]=o);
+  S.users.forEach(u=>{const p={};PERSON.forEach(k=>{if(u[k]!==undefined)p[k]=u[k]});m['people/'+u.id]=p});
+  [['moves',S.moves],['audit',S.audit],['notes',S.notes]].forEach(([c,a])=>a.forEach(x=>{if(x.k)m[c+'/'+x.k]=x}));
+  return m}
+let R={},READY=false,SEEN={},SLT=null,errAt=0;const TAB='t'+kid();const Q=new Map(),INF=new Map(),KNOWN=new Set(),TRIES={},UNS=[];
+// write only what changed since the database last agreed with this device; one write per document at a time
+function push(){if(!DB||!READY)return;const m=docsOf();
+  for(const p in m){const j=stab(m[p]);if(R[p]!==j){R[p]=j;Q.set(p,j)}}
+  for(const p in R)if(!(p in m)){delete R[p];Q.set(p,null)}
+  pump()}
+function pump(){for(const[p,j]of Q){if(INF.size>=3)break;if(INF.has(p))continue;Q.delete(p);INF.set(p,j);write(p,j).finally(()=>{INF.delete(p);pump()})}}
+async function write(p,j){
+  try{let data=j==null?null:JSON.parse(j);const ref=DB.doc(p);
+    if(data){data=await lift(p,data);if(R[p]===j)R[p]=stab(data)}
+    // two devices may pick the same order number at once: a short lease lets one claim it, the other takes the next number
+    if(data&&p.startsWith('orders/')&&!KNOWN.has(p)){
+      if(typeof ref.acquire==='function'){const l=await ref.acquire({holder:TAB,ttlMs:8000});if(l&&l.acquired===false){renumber(p);return}}
+      const s=await ref.get(),x=s.exists?s.data():null;if(x&&x.design){renumber(p);return}}
+    if(data==null)await ref.delete();else await ref.set(data);
+    KNOWN.add(p);delete TRIES[p]}
+  catch(e){const c=e&&e.code;
+    if((c==='unavailable'||c==='resource_exhausted')&&(TRIES[p]=(TRIES[p]||0)+1)<=3){setTimeout(()=>{if(!Q.has(p)&&!INF.has(p)&&(j==null?!(p in R):R[p]===j)){Q.set(p,j);pump()}},1500*TRIES[p]+Math.random()*800);return}
+    delete TRIES[p];if(Date.now()-errAt>4000){errAt=Date.now();toast(c==='quota_exceeded'?t('dbFull',(e&&e.message)||''):c==='invalid_argument'||c==='not_granted'?t('noRight'):t('saveErr',c||'?'),true)}}}
+function renumber(p){const old=p.slice(7),o=S.orders.find(x=>x.id===old);delete R[p];if(!o)return;const no=nextNo();o.id=no;if(V.order===old)V.order=no;push();later()}
+function nextNo(){const mx=S.orders.reduce((a,o)=>Math.max(a,ordNo(o)),S.seq||1000);S.seq=mx+1;return 'PR-'+S.seq}
+const isData=u=>typeof u==='string'&&u.startsWith('data:');
+function blobOf(u){const[h,b]=u.split(','),ty=(h.match(/data:([^;,]+)/)||[])[1]||'image/jpeg',x=atob(b),a=new Uint8Array(x.length);for(let i=0;i<x.length;i++)a[i]=x.charCodeAt(i);return new Blob([a],{type:ty})}
+function shrink(u,max,q){return loadImg(u).then(img=>{const sc=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);c.getContext('2d').drawImage(img,0,0,c.width,c.height);return c.toDataURL('image/jpeg',q)}).catch(()=>null)}
+// pictures go to the artifact's file store and the document keeps the address; without the store they stay inline, made small
+async function keep(u){if(AST){try{const r=await AST.upload(blobOf(u));if(r&&r.url)return r.url}catch(e){}}return u.length>120000?await shrink(u,560,.72):u}
+async function lift(p,data){const ups=[];
+  if(p==='pub/shop'){if(data.set&&isData(data.set.logo))ups.push([data.set,'logo']);((data.cat&&data.cat.models)||[]).forEach(m=>{if(isData(m.photo))ups.push([m,'photo'])})}
+  else if(p.startsWith('orders/')&&data.design&&isData(data.design.photo))ups.push([data.design,'photo']);
+  for(const[o,k]of ups){const u=o[k],nu=await keep(u);o[k]=nu;
+    if(S.set.logo===u)S.set.logo=nu;S.cat.models.forEach(m=>{if(m.photo===u)m.photo=nu});S.orders.forEach(x=>{if(x.design.photo===u)x.design.photo=nu})}
+  return data}
+// what the database says, except documents this device is still writing
+function onColl(c,s){const docs={};s.docs.forEach(d=>{docs[c+'/'+d.id]=d.data()});
+  for(const p in R)if(p.startsWith(c+'/')&&!(p in docs)&&!Q.has(p)&&!INF.has(p))delete R[p];
+  const ok=x=>c==='orders'?!!(x&&x.design&&x.id&&x.quote&&x.hist):c==='stock'?!!(x&&typeof x.q==='number'):c==='people'?!!(x&&x.name):!!(x&&x.at);
+  const out={};for(const p in docs){if(Q.has(p)||INF.has(p))continue;KNOWN.add(p);if(!ok(docs[p]))continue;R[p]=stab(docs[p]);out[p]=clone(docs[p])}
+  const mine=docsOf();for(const p of new Set([...Q.keys(),...INF.keys()]))if(p.startsWith(c+'/')&&mine[p])out[p]=clone(mine[p]);
+  const ids=Object.keys(out),key=p=>p.slice(c.length+1);
+  if(c==='stock'){S.stock={};ids.forEach(p=>S.stock[key(p)]=out[p])}
+  else if(c==='orders')S.orders=ids.map(p=>out[p]).sort((a,b)=>ordNo(a)-ordNo(b));
+  else if(c==='people'){S.users=ids.map(p=>Object.assign({roles:['customer'],bl:false,contact:'—',via:'Claude'},out[p],{id:key(p)}));fixMe()}
+  else S[c]=ids.map(p=>{const x=out[p];x.k=x.k||key(p);return x}).sort((a,b)=>(b.ts||0)-(a.ts||0))}
+function onPub(s){const p='pub/shop';
+  if(!s.exists){if(!s.metadata.fromCache)PUBNONE=true;return}
+  PUBNONE=false;if(Q.has(p)||INF.has(p))return;const d=s.data();if(MODE==='staff')R[p]=stab(d);const v=clone(d);
+  if(v.set)S.set=Object.assign({},base().set,v.set);if(v.cat&&Array.isArray(v.cat.models))S.cat=v.cat;if(v.nid)S.nid=v.nid;
+  if(MODE==='client')lsSet(PUBC,{set:S.set,cat:S.cat,nid:S.nid})}
+function watch(){UNS.splice(0).forEach(u=>{try{u()}catch(e){}});SEEN={};
+  const live=s=>{if(!s.metadata.fromCache)SLOW=false},
+    done=()=>{if(!READY&&SEEN.pub&&COLLS.every(c=>SEEN[c])){READY=true;fixMe()}later()},
+    dead=()=>{SLOW=true;later()};
+  UNS.push(DB.doc('pub/shop').onSnapshot(s=>{onPub(s);live(s);if(!s.metadata.fromCache)SEEN.pub=true;done()},dead));
+  COLLS.forEach(c=>UNS.push(DB.collection(c).onSnapshot(s=>{onColl(c,s);live(s);if(c!=='people'||!s.metadata.fromCache)SEEN[c]=true;done()},dead)));
+  clearTimeout(SLT);SLT=setTimeout(()=>{if(!READY||SLOW){SLOW=true;later()}},10000)}
+// who this viewer is in the shop: the owner always holds every right
+function fixMe(){if(MODE!=='staff'||!READY||!ME)return;const u=S.users.find(x=>x.id===ME.id);
+  if(u&&ME.owner&&!u.roles.includes('superadmin'))u.roles=['superadmin'].concat(u.roles.filter(r=>r!=='customer'));
+  if(!u||u.bl){S.me=null;return}
+  if(S.me!==u.id)enter(u);else if(!cabsOf(u).includes(S.cab)){S.cab=cabsOf(u)[0];tabFor()}}
+const tabFor=()=>{V.tab=S.cab==='customer'?'design':S.cab==='admin'?'orders':S.cab==='seller'?'mine':null};
+function enter(u){S.me=u.id;const cs=cabsOf(u),pc=(lsGet(PREF)||{}).cab;S.cab=MODE==='staff'&&cs.includes(pc)?pc:cs[0];
+  V.modal=null;V.order=null;V.step=1;tabFor();V.filter='all';V.q='';V.mser='all';V.mq='';V.draft=newDraft();
+  if(S.cab==='customer'){V.draft.contactName=u.name;V.draft.contactTel=u.contact&&u.contact!=='—'?u.contact:''}applyHot()}
+function applyHot(){const v=HOTV;HOTV=null;if(v&&S.me&&v.draft&&typeof v.draft==='object')Object.assign(V,{tab:v.tab,step:+v.step||1,draft:v.draft,order:v.order||null,mser:v.mser||'all',mq:v.mq||'',mtype:v.mtype||'int',ba:+v.ba||50})}
+// redraw after someone else's change, but never under a field the person is typing in
+let RP=false;
+function later(){if(RP)return;RP=true;requestAnimationFrame(()=>{RP=false;const a=document.activeElement;
+  if(drag||(a&&app.contains(a)&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.type!=='range'&&a.type!=='file')||(V.modal&&document.querySelector('.ov input,.ov textarea,.ov select'))){HOLD=true;return}render()})}
+document.addEventListener('focusout',()=>{if(HOLD)setTimeout(()=>{const a=document.activeElement;if(HOLD&&!(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))){HOLD=false;later()}},0)});
+/* ---------- who is viewing: staff, client or nobody known ---------- */
+async function connect(){const cl=window.claude;let db=null,us=null;
+  const ask=(async()=>{try{[db,us]=await Promise.all([cl.use('db'),cl.use('user')])}catch(e){}})();
+  await Promise.race([ask,new Promise(r=>setTimeout(r,15000))]);
+  if(!us&&!db){startClient();ask.then(()=>decide(db,us,true));return}
+  await decide(db,us,false)}
+async function decide(db,us,late){let mi=null,w=false;
+  if(us){try{mi=await us.me()}catch(e){}if(mi&&mi.id){let c=null;try{c=await us.can('data.write')}catch(e){}w=c==null?!!(mi.canEdit||mi.isOwner):!!c}}
+  if(db&&w){DB=db;ME={id:mi.id,name:mi.name||'',owner:!!mi.isOwner};try{AST=await window.claude.use('assets')}catch(e){AST=null}startStaff();return}
+  if(!late){DB=db;startClient();return}
+  if(db&&!DB){DB=db;DB.doc('pub/shop').onSnapshot(s=>{onPub(s);later()},()=>{})}}
+function startStaff(){MODE='staff';READY=false;SLOW=false;PUBNONE=false;R={};Q.clear();blank(S.lang);S.stock={};watch();render()}
+function startClient(){const c=lsGet(CKEY)||{},pc=lsGet(PUBC)||SHOP0;MODE='client';READY=true;blank(c.lang||S.lang);S.stock={};
+  if(pc&&pc.cat&&Array.isArray(pc.cat.models)&&pc.set){S.cat=pc.cat;S.set=Object.assign(S.set,pc.set);S.nid=pc.nid||S.nid}
+  if(c.u&&c.u.id){S.users=[c.u];S.orders=Array.isArray(c.orders)?c.orders:[];enter(c.u)}
+  if(DB)DB.doc('pub/shop').onSnapshot(s=>{onPub(s);later()},()=>{});
+  render()}
+/* ---------- an order inside a Telegram message: the client sends it, the seller pastes it ---------- */
+const PK=['type','model','finish','W','H','wall','cfg','hingeSide','open','cas','handle','lock','inst','dem','meas','contactName','contactTel','address','comment','pay','wish'];
+const ENUM={finish:FIN.map(f=>f.id),cfg:['single','half','double'],hingeSide:['left','right'],open:['toYou','away'],handle:HC.map(h=>h.id),meas:['need','ok'],pay:['cash','card','nasiya']};
+function pack(o){const d=o.design,it=item(d.model),a=PK.map(k=>d[k]);a.push(it?it.code:'',o.id,o.est);
+  return btoa(unescape(encodeURIComponent(JSON.stringify(a)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function unpack(txt){const m=String(txt).match(/#PRY1:([A-Za-z0-9_-]{20,})/);if(!m)return null;let a;
+  try{let b=m[1].replace(/-/g,'+').replace(/_/g,'/');while(b.length%4)b+='=';a=JSON.parse(decodeURIComponent(escape(atob(b))))}catch(e){return null}
+  if(!Array.isArray(a)||a.length<PK.length+3)return null;
+  const o={};PK.forEach((k,i)=>o[k]=a[i]);const tp=o.type==='ent'?'ent':'int',d=newDraft(tp);
+  Object.keys(ENUM).forEach(k=>{if(ENUM[k].includes(o[k]))d[k]=o[k]});
+  if((tp==='ent'?['std','digital']:['magnit','key','wc']).includes(o.lock))d.lock=o.lock;
+  ['W','H','wall'].forEach(k=>{const n=Math.round(+o[k]);if(n>0&&n<10000)d[k]=n});
+  if((tp==='ent'?[0,1]:[0,1,2]).includes(+o.cas))d.cas=+o.cas;
+  d.inst=!!o.inst;d.dem=!!o.dem;
+  ['contactName','contactTel','address','comment','wish'].forEach(k=>{d[k]=String(o[k]??'').slice(0,400)});
+  const code=String(a[PK.length]||'');let it=item(o.model);
+  if(!it||it.type!==tp||(code&&it.code!==code))it=S.cat.models.find(x=>x.code===code&&x.type===tp)||(it&&it.type===tp?it:null);
+  if(it)setModel(d,it.id,ENUM.finish.includes(o.finish)?o.finish:it.fin);
+  return{d,src:String(a[PK.length+1]||'').slice(0,20),est:Math.max(0,+a[PK.length+2]||0)}}
+function doImport(txt){const r=unpack(txt);if(!r){toast(t('importBad'),true);return false}
+  const dup=S.orders.find(o=>o.src&&o.src===r.src&&o.design.contactName===r.d.contactName);
+  if(dup){toast(t('importDup',dup.id),true);V.modal=null;V.order=dup.id;return true}
+  const u=me(),sel=S.cab==='seller',no=nextNo(),o=mkOrder(r.d,null,no,sel?'in_work':'new',sel?u.id:null);
+  o.src=r.src;o.cest=r.est;o.hist[0].by=r.d.contactName||'—';S.orders.push(o);
+  log(no+': '+t('importTg')+' — '+prodName(o.design)+', '+money(o.est));notify(usersWith('admin').concat(usersWith('superadmin')).filter(id=>id!==S.me),t('nNew',no));
+  V.modal=null;V.order=no;window.scrollTo(0,0);toast(t('imported',no));save();return true}
+function cliNo(){let n;do{n='K-'+(1000+Math.floor(Math.random()*9000))}while(S.orders.some(o=>o.id===n));return n}
+const isRead=(n,u)=>MODE==='staff'?(n.ts||0)<=((u&&u.seen)||0):!!n.rd;
+function newDraft(tp){tp=tp||'int';const e=tp==='ent',m=ofType(tp)[0];
+  return{type:tp,model:m?m.id:null,finish:m?m.fin:'white',W:e?1000:870,H:e?2090:2040,wall:e?200:100,cfg:'single',hingeSide:'left',open:e?'toYou':'away',cas:e?1:2,handle:'chrome',lock:e?'std':'magnit',inst:true,dem:false,
+    photo:null,pid:null,corners:[[.3,.14],[.7,.14],[.7,.88],[.3,.88]],wish:'',gens:[],cur:0,sel:-1,meas:'need',contactName:'',contactTel:'',address:'',comment:'',pay:'cash'}}
+function setModel(d,n,f){const it=item(n);d.model=+n;d.finish=it?finFor(it,f||it.fin):(f||d.finish)}
+const me=()=>S.users.find(u=>u.id===S.me);
+const uname=id=>(S.users.find(u=>u.id===id)||{}).name||'—';
+const has=(u,r)=>u&&u.roles.includes(r);
+const isAdm=u=>has(u,'admin')||has(u,'superadmin');
+function cabsOf(u){const c=[];if(isAdm(u))c.push('admin');if(has(u,'seller'))c.push('seller');if(has(u,'warehouse'))c.push('warehouse');if(has(u,'customer'))c.push('customer');return c.length?c:['customer']}
+function log(txt){S.audit.unshift({k:kid(),ts:Date.now(),at:now(),who:me()?me().name:'—',txt});if(S.audit.length>300)S.audit.length=300}
+function notify(to,txt){(Array.isArray(to)?to:[to]).forEach(id=>id&&S.notes.unshift({k:kid(),ts:Date.now(),to:id,txt,at:now(),rd:false}));if(S.notes.length>300)S.notes.length=300}
+const usersWith=r=>S.users.filter(u=>!u.bl&&u.roles.includes(r)).map(u=>u.id);
+/* ---------- sizes, rules & price ---------- */
+// al: proyom width minus the door block (frame + gaps); std: block widths kept in stock
+const PR={
+  int:{al:70,alH:40,tol:15,tolH:25,stdH:2000,minS:500,maxS:1000,maxAll:2000,minC:{half:900,double:1000},std:{single:[600,700,800,900],half:[1000,1100,1200,1300],double:[1200,1400,1600,1800]}},
+  ent:{al:40,alH:40,tol:15,tolH:20,stdH:2050,minS:760,maxS:1100,maxAll:2200,minC:{half:1000,double:1200},std:{single:[860,960],half:[1200,1300],double:[1400,1600]}}};
+const skuName=id=>{const[k,a]=id.split(':');if(k==='m'){const i=item(a);return i?mName(i):id}
+  if(k==='h')return t('handle')+' · '+t('c_'+a);if(k==='l')return t('lock')+' · '+t('l_'+a);
+  if(a==='frame')return t('frame');if(a==='casing')return t('casingP');if(a==='hinge')return t('hingeP');if(a[0]==='d')return t('dobor',a.slice(1));return id};
+const skuUnit=id=>/^k:(frame|casing|d\d+)$/.test(id)?'kt':'pc';
+function calc(d){
+  const st=S.set,ct=S.cat,P=PR[d.type]||PR.int,ent=d.type==='ent',it=item(d.model),errs=[],warns=[];
+  if(!it)errs.push({m:t('eNoModel')});
+  const u=d.W-P.al,uh=d.H-P.alH,minH=1900,maxH=2400;
+  const sw=P.std[d.cfg].find(s=>Math.abs(u-s)<=P.tol),stdW=sw!=null,stdH=Math.abs(uh-P.stdH)<=P.tolH,std=stdW&&stdH;
+  const U=stdW?sw:u,lh=stdH?P.stdH:uh;
+  let leaves;
+  if(d.cfg==='single')leaves=[U];
+  else if(d.cfg==='half'){const nw=ent?Math.round(U*.3):stdW?400:Math.min(500,Math.max(300,Math.round(U*.33)));leaves=[U-nw,nw]}
+  else leaves=[Math.round(U/2),U-Math.round(U/2)];
+  leaves=leaves.map(x=>Math.max(0,x));
+  if(d.W>P.maxAll+P.al)errs.push({m:t('eWideAll',P.maxAll+P.al)});
+  else if(d.cfg==='single'&&u>P.maxS)errs.push({m:t('eWide',u,P.maxS),fix:u<=P.std.half[P.std.half.length-1]+100?{label:t('fHalf'),patch:{cfg:'half'}}:{label:t('fDouble'),patch:{cfg:'double'}}});
+  else if(d.cfg!=='single'&&Math.max(...leaves)>P.maxS)errs.push({m:t('eWide',Math.max(...leaves),P.maxS),fix:d.cfg==='half'?{label:t('fDouble'),patch:{cfg:'double'}}:null});
+  if(d.cfg==='single'&&u<P.minS)errs.push({m:t('eNarrow',P.minS+P.al)});
+  if(d.cfg!=='single'&&u<P.minC[d.cfg])errs.push({m:t('eNarrow',P.minC[d.cfg]+P.al),fix:{label:t('fSingle'),patch:{cfg:'single'}}});
+  if(d.H<minH||d.H>maxH)errs.push({m:t('eH',minH,maxH)});
+  if(!std&&!errs.length)warns.push({m:t('wNonStd',st.nsPct,st.nsDays)});
+  if(ent&&d.open==='away')warns.push({m:t('wEntIn'),fix:{label:t('fOut'),patch:{open:'toYou'}}});
+  const box=ent?st.boxE:st.boxI,ext=d.wall-box;let dob=null;
+  if(!(d.wall>0))errs.push({m:t('eWall')});
+  else if(ext>10){const w=ext<=100?100:ext<=150?150:200,n=Math.ceil(ext/200);dob=ext>200?{w:200,n}:{w,n:1};
+    warns.push({m:t('wDobor',d.wall,box,ext>200?n+' × 200':w),i:true});if(ext>400)warns.push({m:t('wDoborBig')})}
+  const nL=d.cfg==='single'?1:2,hinges=ent?3:(lh>2100||Math.max(...leaves)>900?3:2);
+  if(!ent&&hinges===3)warns.push({m:t('w3h'),i:true});
+  const bom={},add=(k,q)=>{if(q>0)bom[k]=(bom[k]||0)+q};
+  if(it&&std)add('m:'+it.id,ent?1:nL);
+  if(!ent){add('k:frame',1);add('k:hinge',hinges*nL);add('h:'+d.handle,1);add('l:'+d.lock,1)}else if(d.lock==='digital')add('l:digital',1);
+  add('k:casing',d.cas);if(dob)add('k:d'+dob.w,dob.n);
+  const base=it?priceOf(it,d.finish):0,q=ent?{single:1,half:1.35,double:1.8}[d.cfg]:{single:1,half:1.6,double:2}[d.cfg],k2=nL>1?1.5:1,lines=[];
+  lines.push({l:t('leafLine',it?it.code:'—',num(q,2)),s:base*q});
+  if(!std)lines.push({l:t('nsLine',st.nsPct),s:base*q*st.nsPct/100});
+  if(!ent){lines.push({l:t('frameLine'),s:ct.parts.frame*k2});lines.push({l:t('hingeLine',hinges*nL),s:hinges*nL*ct.parts.hinge});lines.push({l:t('handleLine',t('c_'+d.handle)),s:ct.handles[d.handle]||0});lines.push({l:t('lockLine',t('l_'+d.lock)),s:ct.locks[d.lock]||0})}
+  else if(d.lock==='digital')lines.push({l:t('lockLine',t('l_digital')),s:ct.locks.digital});
+  if(d.cas)lines.push({l:t('casLine',d.cas),s:d.cas*ct.parts.casing*k2});
+  if(dob)lines.push({l:t('dobLine',dob.w,dob.n),s:dob.n*(ct.parts['d'+dob.w]||0)*k2});
+  if(d.inst)lines.push({l:t('instLine'),s:ent?ct.svc.instE:ct.svc.instI*nL});
+  if(d.dem)lines.push({l:t('demLine'),s:ct.svc.dem});
+  lines.push({l:t('delivLine')+(ct.svc.deliv?'':' — '+t('free')),s:ct.svc.deliv||0});
+  const raw=lines.reduce((a,x)=>a+x.s,0),r=st.round||1,total=Math.round(raw/r)*r;
+  return{errs,warns,bom,lines,total,leaves,lh,hinges,std,dob,nL,ent,it};
+}
+function nasiya(total){const st=S.set,pre=Math.round(total*st.prepay/100/1000)*1000,m=Math.max(1,st.months|0),per=Math.ceil((total-pre)/m/1000)*1000;return t('nasiyaT',money(pre),m,money(per))}
+function mkOrder(d,cust,no,st,sel){
+  const g=d.gens.length?(d.gens[d.sel>=0?d.sel:d.cur]||null):null,dd={...d,model:g?g.m:d.model,finish:g?g.f:d.finish,gens:g?[g]:[],cur:0,sel:g?0:-1},c=calc(dd);
+  return{id:no,cust,seller:sel,st,design:dd,est:c.total,bom:c.bom,factory:!c.std,res:false,
+    quote:{price:null,disc:0,pend:false},hist:[{st:'new',at:now(),by:cust?uname(cust):'—'}].concat(st!=='new'?[{st,at:now(),by:'—'}]:[]),com:[],at:now()};
+}
+const finalPrice=o=>o.quote.price?o.quote.price*(1-o.quote.disc/100):o.est;
+/* ---------- drawings: scale scheme ---------- */
+function scheme(d,c){
+  const cw=d.cas?70:0,fr=30,W=Math.max(d.W,1),H=Math.max(d.H,1),Wt=W+2*cw,Ht=H+cw,sc=Math.min(250/Wt,150/Ht);
+  const ox=(330-Wt*sc)/2+cw*sc,yb=170,X=mm=>ox+mm*sc,Y=mm=>yb-mm*sc;
+  const left=d.hingeSide==='left',arr=left?c.leaves:c.leaves.slice().reverse(),act=left?0:arr.length-1;
+  let o=`<line x1="6" y1="${yb}" x2="324" y2="${yb}" stroke="currentColor" stroke-opacity=".35"/>`;
+  if(cw)o+=`<rect x="${X(-cw)}" y="${Y(H+cw)}" width="${Wt*sc}" height="${Ht*sc}" fill="var(--card)" stroke="currentColor"/>`;
+  o+=`<rect x="${X(0)}" y="${Y(H)}" width="${W*sc}" height="${H*sc}" fill="var(--line)" stroke="currentColor"/>`;
+  const inW=Math.max(W-2*fr,1),top=Math.max(H-fr,1),tot=arr.reduce((a,b)=>a+b,0)||1;let acc=fr;
+  arr.forEach((lw,i)=>{const wm=inW*lw/tot,x=X(acc)+.6,ww=Math.max(wm*sc-1.2,2),y=Y(top),hh=top*sc-1,hl=arr.length===1?left:i===0;
+    o+=`<rect x="${x}" y="${y}" width="${ww}" height="${hh}" fill="var(--leaf)" stroke="currentColor" stroke-width="1.2"/>`;
+    o+=`<rect x="${x+ww*.2}" y="${y+hh*.08}" width="${ww*.6}" height="${hh*.36}" fill="none" stroke="currentColor" stroke-opacity=".28"/><rect x="${x+ww*.2}" y="${y+hh*.52}" width="${ww*.6}" height="${hh*.4}" fill="none" stroke="currentColor" stroke-opacity=".28"/>`;
+    for(let j=0;j<c.hinges;j++){const fy=.08+j*(.84/Math.max(c.hinges-1,1));o+=`<rect x="${hl?x-1.5:x+ww-2.5}" y="${y+hh*fy-5}" width="4" height="10" rx="1" fill="var(--acc)"/>`}
+    if(i===act){const hy=Y(1000),hx=hl?x+ww-6:x+3;o+=`<rect x="${hx}" y="${hy-6}" width="3" height="12" rx="1" fill="currentColor"/><line x1="${hx+1.5}" y1="${hy-5}" x2="${hl?hx-8:hx+11}" y2="${hy-5}" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>`}
+    o+=`<text x="${x+ww/2}" y="${y+hh-6}" text-anchor="middle" font-size="10" fill="currentColor">${Math.round(lw)}</text>`;
+    acc+=wm});
+  o+=`<text x="${X(W/2)}" y="${yb+14}" text-anchor="middle" font-size="11" fill="currentColor">${d.W}</text>`;
+  const hx=X(-cw)-8,hm=Y(H/2);o+=`<text x="${hx}" y="${hm}" font-size="11" fill="currentColor" transform="rotate(-90 ${hx} ${hm})" text-anchor="middle">${d.H}</text>`;
+  /* plan: the leaves swing toward the viewer (down) or away (up) */
+  const toYou=d.open==='toYou',wt=Math.min(Math.max(d.wall*sc,5),26),Lm=Math.max(...arr,0)*inW/tot*sc;
+  const yW=yb+30+(toYou?0:Lm),py=toYou?yW+wt:yW,s=toYou?1:-1;
+  o+=`<rect x="6" y="${yW}" width="${Math.max(X(0)-6,0)}" height="${wt}" fill="var(--line)" stroke="currentColor"/><rect x="${X(W)}" y="${yW}" width="${Math.max(324-X(W),0)}" height="${wt}" fill="var(--line)" stroke="currentColor"/>`;
+  acc=fr;arr.forEach((lw,i)=>{const wm=inW*lw/tot,w=wm*sc,hl=arr.length===1?left:i===0,px=hl?X(acc):X(acc+wm),dir=hl?1:-1;
+    o+=`<line x1="${px}" y1="${py}" x2="${px}" y2="${py+s*w}" stroke="currentColor" stroke-width="3"/><path d="M${px+dir*w} ${py} A${w} ${w} 0 0 ${(dir>0)===(s>0)?1:0} ${px} ${py+s*w}" fill="none" stroke="var(--acc)" stroke-dasharray="4 3"/>`;
+    acc+=wm});
+  const vbH=Math.ceil(yW+wt+(toYou?Lm:0)+24);
+  o+=`<text x="165" y="${vbH-6}" text-anchor="middle" font-size="10" fill="currentColor" fill-opacity=".75">${esc(t('planNote'))}</text>`;
+  return `<svg viewBox="0 0 330 ${vbH}" role="img" aria-label="${esc(t('scheme'))}" style="width:100%;max-height:380px;color:var(--ink)">${o}</svg>`;
+}
+/* ---------- drawings: the door itself, drawn in millimetres (origin = top-left corner of the proyom) ---------- */
+const CW=70; // casing (nalichnik) width, mm
+function tone(hex,k){const n=parseInt(String(hex).slice(1),16),f=v=>Math.round(k>=0?v+(255-v)*k:v*(1+k));return`rgb(${f(n>>16)},${f(n>>8&255)},${f(n&255)})`}
+const swBg=F=>F.wood?`linear-gradient(100deg,${F.hex},${tone(F.hex,-.2)} 30%,${F.hex} 50%,${tone(F.hex,-.14)} 75%,${F.hex})`:F.hex;
+function rng(s){let a=((s+1)*2654435761)>>>0||1;return()=>{a^=a<<13;a>>>=0;a^=a>>>17;a^=a<<5;a>>>=0;return a/4294967296}}
+function rr(x,X,Y,w,h,r){r=Math.max(0,Math.min(r,w/2,h/2));x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);x.arcTo(X+w,Y+h,X,Y+h,r);x.arcTo(X,Y+h,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.closePath()}
+function poly(x,pts){x.beginPath();pts.forEach(([a,b],i)=>i?x.lineTo(a,b):x.moveTo(a,b));x.closePath()}
+function grain(x,X,Y,w,h,seed,vert){const r=rng(seed),L=vert?w:h,M=vert?h:w;
+  for(let i=0;i<L/24;i++){const p=r()*L,bw=6+r()*34;x.fillStyle=r()<.55?`rgba(40,20,6,${.03+r()*.05})`:`rgba(255,236,210,${.03+r()*.05})`;if(vert)x.fillRect(X+p,Y,bw,h);else x.fillRect(X,Y+p,w,bw)}
+  x.lineCap='round';
+  for(let i=0;i<L/4.5;i++){const p=r()*L,amp=1.5+r()*5,ph=r()*6.3,per=300+r()*900,a=.06+r()*.2,dark=r()<.7;
+    x.strokeStyle=dark?`rgba(35,18,6,${a})`:`rgba(255,238,215,${a*.7})`;x.lineWidth=.4+r()*1.6;x.beginPath();
+    for(let s=0;s<=M+40;s+=40){const o=p+Math.sin(s/per*6.283+ph)*amp;if(vert){if(s)x.lineTo(X+o,Y+s);else x.moveTo(X+o,Y+s)}else{if(s)x.lineTo(X+s,Y+o);else x.moveTo(X+s,Y+o)}}
+    x.stroke()}}
+// the finish over a box (or over a clip path), with wood grain where the colour is a wood
+function surface(x,X,Y,w,h,F,seed,vert,adj,clip){x.save();if(clip)clip();else{x.beginPath();x.rect(X,Y,w,h)}x.clip();
+  x.fillStyle=adj?tone(F.hex,adj):F.hex;x.fillRect(X,Y,w,h);if(F.wood)grain(x,X,Y,w,h,seed,vert);x.restore()}
+function light(x,X,Y,w,h){let g=x.createLinearGradient(X,0,X+w,0);g.addColorStop(0,'rgba(255,255,255,.11)');g.addColorStop(.55,'rgba(255,255,255,0)');g.addColorStop(1,'rgba(0,0,0,.08)');x.fillStyle=g;x.fillRect(X,Y,w,h);
+  g=x.createLinearGradient(0,Y,0,Y+h);g.addColorStop(0,'rgba(255,255,255,.06)');g.addColorStop(1,'rgba(0,0,0,.09)');x.fillStyle=g;x.fillRect(X,Y,w,h)}
+// raised panel (filyonka): lit bevels top and left, shaded bottom and right
+function panel(x,X,Y,w,h,b){if(w<20||h<20)return;b=Math.min(b,w/4,h/4);
+  const q=(pts,c)=>{x.fillStyle=c;poly(x,pts);x.fill()};
+  q([[X,Y],[X+w,Y],[X+w-b,Y+b],[X+b,Y+b]],'rgba(255,255,255,.17)');
+  q([[X,Y],[X+b,Y+b],[X+b,Y+h-b],[X,Y+h]],'rgba(255,255,255,.08)');
+  q([[X,Y+h],[X+b,Y+h-b],[X+w-b,Y+h-b],[X+w,Y+h]],'rgba(0,0,0,.17)');
+  q([[X+w,Y],[X+w,Y+h],[X+w-b,Y+h-b],[X+w-b,Y+b]],'rgba(0,0,0,.11)');
+  x.lineWidth=3;x.strokeStyle='rgba(0,0,0,.32)';x.strokeRect(X,Y,w,h);
+  x.lineWidth=1.5;x.strokeStyle='rgba(255,255,255,.3)';x.beginPath();x.moveTo(X+w+2.5,Y+2);x.lineTo(X+w+2.5,Y+h+2.5);x.lineTo(X+2,Y+h+2.5);x.stroke();
+  x.lineWidth=1;x.strokeStyle='rgba(0,0,0,.14)';x.strokeRect(X+b,Y+b,w-2*b,h-2*b)}
+function archPanel(x,X,Y,w,h,b){if(w<40||h<40)return;const ah=Math.min(w*.28,h*.32);
+  const path=i=>{x.moveTo(X+i,Y+h-i);x.lineTo(X+i,Y+ah);x.ellipse(X+w/2,Y+ah,w/2-i,Math.max(1,ah-i*.8),0,Math.PI,0);x.lineTo(X+w-i,Y+h-i);x.closePath()};
+  const g=x.createLinearGradient(0,Y,0,Y+h);g.addColorStop(0,'rgba(255,255,255,.18)');g.addColorStop(.5,'rgba(255,255,255,.03)');g.addColorStop(1,'rgba(0,0,0,.17)');
+  x.beginPath();path(0);path(b);x.fillStyle=g;x.fill('evenodd');
+  x.lineWidth=3;x.strokeStyle='rgba(0,0,0,.32)';x.beginPath();path(0);x.stroke();x.lineWidth=1;x.strokeStyle='rgba(0,0,0,.15)';x.beginPath();path(b);x.stroke()}
+function groove(x,x0,y0,x1,y1){const v=x0===x1;x.lineCap='butt';x.lineWidth=4;x.strokeStyle='rgba(0,0,0,.36)';x.beginPath();x.moveTo(x0,y0);x.lineTo(x1,y1);x.stroke();
+  x.lineWidth=1.6;x.strokeStyle='rgba(255,255,255,.26)';x.beginPath();x.moveTo(x0+(v?3:0),y0+(v?0:3));x.lineTo(x1+(v?3:0),y1+(v?0:3));x.stroke()}
+function grooveRect(x,X,Y,w,h){groove(x,X,Y,X+w,Y);groove(x,X,Y+h,X+w,Y+h);groove(x,X,Y,X,Y+h);groove(x,X+w,Y,X+w,Y+h)}
+// frosted (satin) glass
+function glass(x,X,Y,w,h){if(w<4||h<4)return;
+  const g=x.createLinearGradient(X,Y,X+w*.6,Y+h);g.addColorStop(0,'#EEF2F3');g.addColorStop(.5,'#D2DBDE');g.addColorStop(1,'#E5EBED');x.fillStyle=g;x.fillRect(X,Y,w,h);
+  x.save();x.beginPath();x.rect(X,Y,w,h);x.clip();x.fillStyle='rgba(255,255,255,.38)';const s=Math.min(w,h);poly(x,[[X+s*.2,Y],[X+s*.55,Y],[X,Y+s*.55*1.6],[X,Y+s*.2*1.6]]);x.fill();
+  x.fillStyle='rgba(255,255,255,.22)';poly(x,[[X+w,Y+h-s*.5],[X+w,Y+h-s*.3],[X+w-s*.3,Y+h],[X+w-s*.5,Y+h]]);x.fill();x.restore();
+  x.lineWidth=2.5;x.strokeStyle='rgba(0,0,0,.28)';x.strokeRect(X,Y,w,h)}
+// brushed metal bar or plate
+function metal(x,X,Y,w,h,hex,vert,r){const g=vert?x.createLinearGradient(X,0,X+w,0):x.createLinearGradient(0,Y,0,Y+h);
+  g.addColorStop(0,tone(hex,.5));g.addColorStop(.45,hex);g.addColorStop(1,tone(hex,-.35));x.fillStyle=g;rr(x,X,Y,w,h,r||0);x.fill();
+  x.lineWidth=.8;x.strokeStyle='rgba(0,0,0,.3)';x.stroke()}
+function shadowOn(x,k,b,o){x.shadowColor='rgba(0,0,0,.35)';x.shadowBlur=b*k;x.shadowOffsetX=0;x.shadowOffsetY=o*k}
+function lever(x,hx,hy,dir,hex,k){x.save();shadowOn(x,k,6,3);
+  let g=x.createRadialGradient(hx-9,hy-9,2,hx,hy,28);g.addColorStop(0,tone(hex,.6));g.addColorStop(1,tone(hex,-.3));x.fillStyle=g;x.beginPath();x.arc(hx,hy,27,0,7);x.fill();
+  const L=140,th=19;g=x.createLinearGradient(0,hy-th/2,0,hy+th/2);g.addColorStop(0,tone(hex,.6));g.addColorStop(.45,hex);g.addColorStop(1,tone(hex,-.38));x.fillStyle=g;
+  rr(x,dir>0?hx-8:hx-L+8,hy-th/2,L,th,th/2);x.fill();x.restore()}
+function keyhole(x,cx,cy,hex,k){x.save();shadowOn(x,k,4,2);const g=x.createRadialGradient(cx-6,cy-6,1,cx,cy,21);g.addColorStop(0,tone(hex,.6));g.addColorStop(1,tone(hex,-.3));x.fillStyle=g;x.beginPath();x.arc(cx,cy,20,0,7);x.fill();x.restore();
+  x.fillStyle='#1C1C1C';x.beginPath();x.arc(cx,cy-4,4.6,0,7);x.fill();x.fillRect(cx-2.2,cy-2,4.4,12)}
+function wcTurn(x,cx,cy,hex,k){x.save();shadowOn(x,k,4,2);const g=x.createRadialGradient(cx-6,cy-6,1,cx,cy,21);g.addColorStop(0,tone(hex,.6));g.addColorStop(1,tone(hex,-.3));x.fillStyle=g;x.beginPath();x.arc(cx,cy,20,0,7);x.fill();x.restore();metal(x,cx-4.5,cy-15,9,30,hex,true,4.5)}
+function cylinder(x,cx,cy,hex,k){x.save();shadowOn(x,k,4,2);metal(x,cx-17,cy-38,34,76,hex,true,12);x.restore();x.fillStyle='#1A1A1A';x.beginPath();x.arc(cx,cy-8,8,0,7);x.fill();x.fillRect(cx-3.5,cy-8,7,24)}
+function keypad(x,cx,cy,k){x.save();shadowOn(x,k,7,3);x.fillStyle='#17191B';rr(x,cx-38,cy-160,76,320,14);x.fill();x.restore();
+  x.fillStyle='#22313B';rr(x,cx-27,cy-140,54,64,6);x.fill();x.fillStyle='rgba(150,205,230,.55)';x.fillRect(cx-17,cy-116,34,5);x.fillRect(cx-11,cy-104,22,4);
+  x.fillStyle='rgba(170,210,230,.75)';for(let r=0;r<4;r++)for(let c=0;c<3;c++){x.beginPath();x.arc(cx-17+c*17,cy-48+r*16,3.6,0,7);x.fill()}
+  x.fillStyle='#4C5357';x.beginPath();x.arc(cx,cy+118,11,0,7);x.fill()}
+function peephole(x,cx,cy,k){x.save();shadowOn(x,k,3,1);metal(x,cx-13,cy-13,26,26,'#B7BBBE',false,13);x.restore();x.fillStyle='#202325';x.beginPath();x.arc(cx,cy,6,0,7);x.fill();x.fillStyle='rgba(255,255,255,.7)';x.beginPath();x.arc(cx-2,cy-2,1.6,0,7);x.fill()}
+// one leaf: X,Y top-left, w×h; o.left = hinges on the left edge
+function leaf(x,X,Y,w,h,o){const{F,style,left,hdl,act,d,c,seed,k}=o,ent=d.type==='ent',hm=ent?'#B4B8BB':(HC.find(z=>z.id===d.handle)||HC[0]).hex;
+  surface(x,X,Y,w,h,F,seed,true,0);
+  const mx=w*.17,b=Math.max(12,Math.min(26,w*.035)),H0=d.H;
+  const side=f=>left?X+w*f:X+w*(1-f); // a point measured from the hinge edge
+  switch(style){
+    case 'p2':panel(x,X+mx,Y+h*.07,w-2*mx,h*.38,b);panel(x,X+mx,Y+h*.53,w-2*mx,h*.4,b);break;
+    case 'p4':{const m4=w*.13,gp=w*.07,pw=(w-2*m4-gp)/2;[[.06,.37],[.53,.41]].forEach(([y0,hh])=>{panel(x,X+m4,Y+h*y0,pw,h*hh,b);panel(x,X+m4+pw+gp,Y+h*y0,pw,h*hh,b)});break}
+    case 'hg':[.1,.2,.3,.4,.6,.7,.8,.9].forEach(f=>groove(x,X+w*.07,Y+h*f,X+w*.93,Y+h*f));break;
+    case 'vg':[.25,.5,.75].forEach(f=>groove(x,X+w*f,Y+h*.05,X+w*f,Y+h*.95));break;
+    case 'gs':{const gw=Math.max(56,w*.09),gx=left?X+w*.24:X+w*.76-gw;x.fillStyle='rgba(0,0,0,.25)';x.fillRect(gx-5,Y+h*.06-5,gw+10,h*.88+10);metal(x,gx-4,Y+h*.06-4,gw+8,h*.88+8,'#A7ABAE',true,2);glass(x,gx,Y+h*.06,gw,h*.88);break}
+    case 'gt':{const gx=X+mx,gy=Y+h*.07,gw=w-2*mx,gh=h*.38;panel(x,gx-20,gy-20,gw+40,gh+40,20);glass(x,gx,gy,gw,gh);panel(x,X+mx,Y+h*.53,w-2*mx,h*.4,b);break}
+    case 'arch':archPanel(x,X+mx,Y+h*.07,w-2*mx,h*.38,b);panel(x,X+mx,Y+h*.53,w-2*mx,h*.4,b);break;
+    case 'loft':{const st=Math.max(40,w*.13),gx=X+st,gy=Y+h*.06,gw=w-2*st,gh=h*.88;glass(x,gx,gy,gw,gh);
+      for(let i=1;i<4;i++){const yy=gy+gh*i/4;x.fillStyle=F.hex;x.fillRect(gx,yy-13,gw,26);x.fillStyle='rgba(255,255,255,.12)';x.fillRect(gx,yy-13,gw,3);x.fillStyle='rgba(0,0,0,.25)';x.fillRect(gx,yy+11,gw,2)}
+      x.lineWidth=7;x.strokeStyle=tone(F.hex,-.25);x.strokeRect(gx-3.5,gy-3.5,gw+7,gh+7);break}
+    case 'mflat':grooveRect(x,X+60,Y+60,w-120,h-120);break;
+    case 'mpanel':grooveRect(x,X+60,Y+60,w-120,h-120);[[.12,.3],[.58,.3]].forEach(([y0,hh])=>grooveRect(x,X+w*.2,Y+h*y0,w*.6,h*hh));break;
+    case 'mlines':{const hy=(H0-1000-Y)/h;for(let f=.08;f<.93;f+=.06){if(Math.abs(f-hy)<.07)continue;const a=side(.08),z=side(.64);groove(x,Math.min(a,z),Y+h*f,Math.max(a,z),Y+h*f)}break}
+    case 'mvert':{const sx=left?X+w*.3:X+w*.7-36;x.fillStyle='rgba(0,0,0,.3)';x.fillRect(sx-3,Y+h*.05-3,42,h*.9+6);metal(x,sx,Y+h*.05,36,h*.9,'#C5C9CC',true,2);break}
+  }
+  light(x,X,Y,w,h);
+  x.lineWidth=ent?3:1.5;x.strokeStyle=ent?'rgba(0,0,0,.35)':'rgba(0,0,0,.22)';x.strokeRect(X+x.lineWidth/2,Y+x.lineWidth/2,w-x.lineWidth,h-x.lineWidth);
+  // hinges show on the side the door opens toward
+  if(d.open==='toYou'){const n=c.hinges,bw=ent?18:10,bh=ent?115:100,hx=left?X-(ent?7:4):X+w-(ent?11:6),ys=n>=3?[170,ent?h/2-57:470,h-270]:[180,h-280];ys.forEach(yy=>{x.save();shadowOn(x,k,3,1);metal(x,hx,Y+yy,bw,bh,ent?'#9EA2A5':hm,true,ent?8:3);x.restore()})}
+  if(ent&&act&&w>=500)peephole(x,X+w/2,H0-1550,k);
+  if(!hdl||w<180)return;
+  const hx=left?X+w-(ent?80:62):X+(ent?80:62),hy=H0-1000,dir=left?-1:1;
+  if(ent){if(d.lock==='digital'&&act){keypad(x,hx,hy,k);lever(x,hx,hy,dir,'#5A6064',k)}else{if(act){cylinder(x,hx,hy-260,hm,k);cylinder(x,hx,hy+95,hm,k)}lever(x,hx,hy,dir,hm,k)}return}
+  lever(x,hx,hy,dir,hm,k);
+  if(act&&d.lock==='key')keyhole(x,hx,hy+95,hm,k);
+  if(act&&d.lock==='wc')wcTurn(x,hx,hy+95,hm,k);
+}
+function casing(x,W,H,cw,ci,ti,F,seed){
+  const P=pts=>()=>poly(x,pts),bw=cw+ci,bt=cw+ti;
+  const Lp=P([[-cw,-cw],[ci,ti],[ci,H],[-cw,H]]),Rp=P([[W+cw,-cw],[W-ci,ti],[W-ci,H],[W+cw,H]]),Tp=P([[-cw,-cw],[W+cw,-cw],[W-ci,ti],[ci,ti]]);
+  x.fillStyle='rgba(0,0,0,.3)';x.fillRect(ci,ti,7,H-ti);x.fillRect(W-ci-7,ti,7,H-ti);x.fillRect(ci,ti,W-2*ci,7); // shadow the casing throws on the frame
+  const prof=(clip,vert,o,dirn)=>{surface(x,vert?(dirn>0?-cw:W-ci):-cw,vert?-cw:-cw,vert?bw:W+2*cw,vert?H+cw:bt,F,seed+(vert?dirn:7),vert,.03,clip);
+    x.save();clip();x.clip();const L=vert?bw:bt,at=f=>o+dirn*L*f,line=(p,c,lw)=>{x.strokeStyle=c;x.lineWidth=lw;x.beginPath();if(vert){x.moveTo(p,-cw);x.lineTo(p,H)}else{x.moveTo(-cw,p);x.lineTo(W+cw,p)}x.stroke()};
+    line(at(0)+dirn*2,'rgba(255,255,255,.3)',3);line(at(.42),'rgba(0,0,0,.18)',1.6);line(at(.42)+dirn*2.2,'rgba(255,255,255,.25)',1.2);line(at(1)-dirn*2,'rgba(0,0,0,.28)',3);x.restore()};
+  prof(Lp,true,-cw,1);prof(Rp,true,W+cw,-1);prof(Tp,false,-cw,1);
+  x.lineWidth=1.2;x.strokeStyle='rgba(0,0,0,.28)';x.beginPath();x.moveTo(-cw,-cw);x.lineTo(ci,ti);x.moveTo(W+cw,-cw);x.lineTo(W-ci,ti);x.stroke()}
+function drawDoor(x,d,it,c,k){
+  const W=Math.max(d.W,300),H=Math.max(d.H,1200),ent=d.type==='ent',F=fin(d.finish),cw=d.cas?CW:0,seed=it.id*97,gap=4,n=c.leaves.length;
+  const sill=ent?22:8,U=c.leaves.reduce((a,b)=>a+b,0),Ut=Math.min(U+(n-1)*gap,W-28),sc=U?(Ut-(n-1)*gap)/U:1,fw=(W-Ut)/2,lh=Math.max(400,Math.min(c.lh,H-sill-16)),top=H-sill-lh;
+  surface(x,0,0,W,H,F,seed+1,true,ent?-.14:-.05); // frame (korobka) face
+  x.fillStyle='rgba(0,0,0,.6)';x.fillRect(fw-3,top-3,Ut+6,H-top+3);
+  if(ent){x.fillStyle='#6F7478';x.fillRect(fw-3,H-sill,Ut+6,sill);x.fillStyle='rgba(255,255,255,.25)';x.fillRect(fw-3,H-sill,Ut+6,2)}
+  const left=d.hingeSide==='left',arr=(left?c.leaves:c.leaves.slice().reverse()).map(v=>v*sc),mxw=Math.max(...arr);let lx=fw;
+  arr.forEach((lw,i)=>{const one=n===1,hl=one?left:i===0,wide=lw>=mxw-.5,hdl=one||d.cfg==='double'||wide,act=one||(d.cfg==='double'?(left?i===0:i===n-1):wide);
+    leaf(x,lx,top,lw,lh,{F,style:it.style,left:hl,hdl,act,d,c,seed:seed+i*13,k});lx+=lw+gap});
+  if(cw)casing(x,W,H,cw,Math.max(0,fw-14),Math.max(0,top-14),F,seed+5)}
+/* ---------- putting the door into the photo in perspective ---------- */
+const IMG={};
+function loadImg(src){if(!IMG[src])IMG[src]=new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>{delete IMG[src];rej(new Error('img'))};i.src=src});return IMG[src]}
+function sq2quad(p){const[[x0,y0],[x1,y1],[x2,y2],[x3,y3]]=p,dx1=x1-x2,dx2=x3-x2,dx3=x0-x1+x2-x3,dy1=y1-y2,dy2=y3-y2,dy3=y0-y1+y2-y3;let g=0,h=0;
+  if(Math.abs(dx3)>1e-9||Math.abs(dy3)>1e-9){const den=dx1*dy2-dx2*dy1||1e-9;g=(dx3*dy2-dx2*dy3)/den;h=(dx1*dy3-dx3*dy1)/den}
+  const a=x1-x0+g*x1,b=x3-x0+h*x3,dd=y1-y0+g*y1,e=y3-y0+h*y3;return(u,v)=>{const w=g*u+h*v+1;return[(a*u+b*v+x0)/w,(dd*u+e*v+y0)/w]}}
+function tri(ctx,img,s,d){
+  const[[u0,v0],[u1,v1],[u2,v2]]=s,[[x0,y0],[x1,y1],[x2,y2]]=d,den=(u1-u0)*(v2-v0)-(u2-u0)*(v1-v0);if(!den)return;
+  const a=((x1-x0)*(v2-v0)-(x2-x0)*(v1-v0))/den,c=((x2-x0)*(u1-u0)-(x1-x0)*(u2-u0))/den,b=((y1-y0)*(v2-v0)-(y2-y0)*(v1-v0))/den,dd=((y2-y0)*(u1-u0)-(y1-y0)*(u2-u0))/den;
+  const cx=(x0+x1+x2)/3,cy=(y0+y1+y2)/3,ex=d.map(([x,y])=>{const dx=x-cx,dy=y-cy,l=Math.hypot(dx,dy)||1;return[x+dx/l*.9,y+dy/l*.9]});
+  ctx.save();ctx.beginPath();ctx.moveTo(ex[0][0],ex[0][1]);ctx.lineTo(ex[1][0],ex[1][1]);ctx.lineTo(ex[2][0],ex[2][1]);ctx.closePath();ctx.clip();
+  ctx.transform(a,b,c,dd,x0-a*u0-c*v0,y0-b*u0-dd*v0);ctx.drawImage(img,0,0);ctx.restore()}
+function warp(ctx,src,q){const M=sq2quad(q),sw=src.width,sh=src.height,NX=10,NY=18;ctx.imageSmoothingQuality='high';
+  for(let i=0;i<NX;i++)for(let j=0;j<NY;j++){const u0=i/NX,u1=(i+1)/NX,v0=j/NY,v1=(j+1)/NY,p00=M(u0,v0),p10=M(u1,v0),p11=M(u1,v1),p01=M(u0,v1);
+    tri(ctx,src,[[u0*sw,v0*sh],[u1*sw,v0*sh],[u1*sw,v1*sh]],[p00,p10,p11]);tri(ctx,src,[[u0*sw,v0*sh],[u1*sw,v1*sh],[u0*sw,v1*sh]],[p00,p11,p01])}}
+const texKey=(d,it)=>[it.id,it.style,it.type,it.photo?'ph'+(it.pv||0):d.finish,d.cfg,d.hingeSide,d.open,d.cas?1:0,d.handle,d.lock,d.W,d.H].join(',');
+// the drawn door with its casing: covers [-cw, W+cw] × [-cw, H] mm
+function drawnTex(d,it){const c=calc(d),cw=d.cas?CW:0,W=Math.max(d.W,300),H=Math.max(d.H,1200),Wt=W+2*cw,Ht=H+cw,k=Math.min(1100/Ht,1100/Wt,.6),cv=document.createElement('canvas');
+  cv.width=Math.max(2,Math.round(Wt*k));cv.height=Math.max(2,Math.round(Ht*k));const x=cv.getContext('2d');x.setTransform(k,0,0,k,cw*k,cw*k);drawDoor(x,{...d,W,H},it,c,k);return cv}
+// an admin's own door photo: assumed shot straight, cropped to the frame, handle on the right
+function photoTex(it,d){return loadImg(it.photo).then(img=>{const cfg=d.cfg,hs=d.hingeSide,iw=img.naturalWidth,ih=img.naturalHeight,Hh=Math.round(Math.min(1000,ih)),Ww=iw*Hh/ih;
+  const parts=cfg==='single'?[{k:1,f:hs==='right'}]:cfg==='double'?[{k:1,f:false},{k:1,f:true}]:hs==='left'?[{k:1,f:false},{k:.5,f:true}]:[{k:.5,f:false},{k:1,f:true}];
+  const cv=document.createElement('canvas');cv.width=Math.round(parts.reduce((a,x)=>a+x.k*Ww,0));cv.height=Hh;const ctx=cv.getContext('2d');let x=0;
+  parts.forEach(p=>{const w=p.k*Ww;ctx.save();if(p.f){ctx.translate(x+w,0);ctx.scale(-1,1)}else ctx.translate(x,0);ctx.drawImage(img,0,0,iw,ih,0,0,w,Hh);ctx.restore();x+=w});return cv})}
+const TX=new Map();
+function doorTex(d,it){const key=texKey(d,it);if(TX.has(key))return TX.get(key);
+  const p=it.photo?photoTex(it,d):Promise.resolve().then(()=>drawnTex(d,it));p.catch(()=>TX.delete(key));TX.set(key,p);if(TX.size>30)TX.delete(TX.keys().next().value);return p}
+const THC=new Map();
+function thumb(it,f){if(!it)return '';if(it.photo)return it.photo;f=f||it.fin;const key=[it.id,it.style,it.type,f].join('|');if(THC.has(key))return THC.get(key);
+  const cv=document.createElement('canvas');cv.width=180;cv.height=240;const x=cv.getContext('2d');
+  const g=x.createLinearGradient(0,0,0,226);g.addColorStop(0,'#F0EBE4');g.addColorStop(1,'#E1D9CE');x.fillStyle=g;x.fillRect(0,0,180,226);x.fillStyle='#C7B399';x.fillRect(0,226,180,14);x.fillStyle='rgba(0,0,0,.08)';x.fillRect(0,226,180,2);
+  const ent=it.type==='ent',d={type:it.type,model:it.id,finish:f,W:ent?1000:870,H:ent?2090:2040,wall:ent?200:100,cfg:'single',hingeSide:'left',open:ent?'toYou':'away',cas:1,handle:'chrome',lock:ent?'std':'magnit'};
+  const c=calc(d),k=206/(d.H+CW);x.setTransform(k,0,0,k,90-d.W*k/2,226-d.H*k);drawDoor(x,d,it,c,k);
+  const u=cv.toDataURL('image/jpeg',.88);THC.set(key,u);if(THC.size>120)THC.delete(THC.keys().next().value);return u}
+// where the proyom sits in the drawn room (fractions of a square picture)
+function roomCorners(d){const cw=d.cas?CW:0,W=Math.max(d.W,1),H=Math.max(d.H,1);let hf=.6;const tot=hf*(W+2*cw)/H;if(tot>.9)hf*=.9/tot;const wf=hf*W/H,y0=.86-hf;return[[.5-wf/2,y0],[.5+wf/2,y0],[.5+wf/2,.86],[.5-wf/2,.86]]}
+function makeRoom(){const c=document.createElement('canvas');c.width=1000;c.height=1000;const x=c.getContext('2d');
+  let g=x.createLinearGradient(0,0,1000,0);g.addColorStop(0,'#D8D3CB');g.addColorStop(.5,'#EEEAE3');g.addColorStop(1,'#D3CDC4');x.fillStyle=g;x.fillRect(0,0,1000,862);
+  x.fillStyle='rgba(255,255,255,.35)';x.fillRect(0,0,1000,6);
+  x.fillStyle='#B9B1A6';x.fillRect(70,300,160,200);x.fillStyle='#F4F1EC';x.fillRect(82,312,136,176);x.fillStyle='#C8BBAA';x.beginPath();x.moveTo(90,478);x.lineTo(140,400);x.lineTo(172,444);x.lineTo(196,416);x.lineTo(210,478);x.closePath();x.fill();
+  x.fillStyle='#7A6E62';x.beginPath();x.moveTo(810,860);x.lineTo(870,860);x.lineTo(878,780);x.lineTo(802,780);x.closePath();x.fill();
+  x.fillStyle='#6E8466';[[840,700,22,80,-.35],[825,720,16,60,-.9],[858,722,16,62,.6],[842,690,12,70,.1]].forEach(([cx,cy,rx,ry,r])=>{x.beginPath();x.ellipse(cx,cy,rx,ry,r,0,Math.PI*2);x.fill()});
+  x.fillStyle='#F6F4F0';x.fillRect(0,840,1000,22);x.fillStyle='rgba(0,0,0,.08)';x.fillRect(0,860,1000,3);
+  g=x.createLinearGradient(0,862,0,1000);g.addColorStop(0,'#B9A68E');g.addColorStop(1,'#94826B');x.fillStyle=g;x.fillRect(0,862,1000,138);
+  x.strokeStyle='rgba(60,40,20,.15)';x.lineWidth=2;for(let i=-12;i<14;i++){x.beginPath();x.moveTo(500+i*34,862);x.lineTo(500+i*105,1000);x.stroke()}
+  return c}
+function shade(ctx,q){const[tl,,br,bl]=q,h=Math.max(6,(bl[1]-tl[1])*.035);ctx.save();const g=ctx.createLinearGradient(0,Math.max(bl[1],br[1]),0,Math.max(bl[1],br[1])+h);g.addColorStop(0,'rgba(0,0,0,.32)');g.addColorStop(1,'rgba(0,0,0,0)');
+  ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(bl[0]-h,bl[1]);ctx.lineTo(br[0]+h,br[1]);ctx.lineTo(br[0]+h*.4,br[1]+h);ctx.lineTo(bl[0]-h*.4,bl[1]+h);ctx.closePath();ctx.fill();ctx.restore()}
+const CC=new Map();
+function composite(d,n,f,w){
+  const it=item(n);if(!it)return Promise.reject(new Error('model'));
+  const dd={...d,model:it.id,finish:finFor(it,f||d.finish)};
+  const key=[d.pid||(d.photo?'p'+d.photo.length:'room'),d.photo?d.corners.map(p=>p[0].toFixed(3)+','+p[1].toFixed(3)).join(';'):'',texKey(dd,it),w].join('|');
+  if(CC.has(key))return CC.get(key);
+  const p=(async()=>{
+    const base=d.photo?await loadImg(d.photo):ROOMCV,bw=base.naturalWidth||base.width,bh=base.naturalHeight||base.height,sc=Math.min(1,w/bw);
+    const cv=document.createElement('canvas');cv.width=Math.round(bw*sc);cv.height=Math.round(bh*sc);const ctx=cv.getContext('2d');ctx.drawImage(base,0,0,cv.width,cv.height);
+    const tex=await doorTex(dd,it),cw=dd.cas?CW:0,P=(d.photo?d.corners:roomCorners(dd)).map(p=>[p[0]*cv.width,p[1]*cv.height]),M=sq2quad(P),ex=cw/Math.max(dd.W,1),ey=cw/Math.max(dd.H,1);
+    const q=[M(-ex,-ey),M(1+ex,-ey),M(1+ex,1),M(-ex,1)];
+    shade(ctx,q);warp(ctx,tex,q);return cv})();
+  p.catch(()=>CC.delete(key));CC.set(key,p);if(CC.size>40)CC.delete(CC.keys().next().value);return p}
+let VJ={},vjN=0;
+function vizEl(d,n,o={}){const id='v'+(++vjN),base=d.photo||ROOMURL;VJ[id]={d,n,f:o.f||d.finish,w:o.w||900};
+  if(!o.ba)return `<div class="shot"><img src="${base}" alt="" draggable="false"><canvas class="lay" data-viz="${id}" aria-hidden="true"></canvas></div>`;
+  return `<div class="shot"><img src="${base}" alt="${esc(t('before'))}" draggable="false"><canvas class="lay" id="baAfter" data-viz="${id}" style="clip-path:inset(0 0 0 ${V.ba}%)" role="img" aria-label="${esc(t('after'))}"></canvas></div>
+  <label class="f" style="margin-top:8px">${esc(t('before'))} ↔ ${esc(t('after'))}<input type="range" min="0" max="100" value="${V.ba}" data-f="ba" id="baR"></label>`}
+function paintViz(){document.querySelectorAll('canvas[data-viz]').forEach(cv=>{const j=VJ[cv.dataset.viz];if(!j)return;
+  composite(j.d,j.n,j.f,j.w).then(r=>{if(!cv.isConnected)return;cv.width=r.width;cv.height=r.height;cv.getContext('2d').drawImage(r,0,0)}).catch(()=>{})})}
+/* ---------- UI pieces ---------- */
+const chip=(on,a,val,txt,extra='')=>`<button class="chip${on?' on':''}" aria-pressed="${on}" data-a="${a}" data-v="${esc(val)}" ${extra}>${esc(txt)}</button>`;
+const badge=st=>`<span class="badge ${({cancelled:'x',done:'o',new:'w',quote_sent:'w',assigned:'n'})[st]||''}">${esc(t('st_'+st))}</span>`;
+const prodName=d=>{const it=item(d.model);return (it?it.code:'—')+' · '+t(d.type)};
+const swatches=(act,cur)=>`<div class="row">${FIN.map(F=>`<button class="sw${cur===F.id?' on':''}" style="background:${swBg(F)}" data-a="${act}" data-v="${F.id}" aria-label="${esc(t('f_'+F.id))}" aria-pressed="${cur===F.id}" title="${esc(t('f_'+F.id))}"></button>`).join('')}</div>`;
+const TGI='<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 4.5L2.8 11.4c-1 .4-1 1.1.1 1.4l4.6 1.4 1.8 5.4c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8L22.9 5.6c.3-1.3-.5-1.9-1.9-1.1z"/></svg>';
+const BELL='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>';
+const GLYPH='<svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 30V3h20v27" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M8.6 5.6l11 2.2v20.4l-11 1.4z" fill="#E0A27C"/><circle cx="17" cy="17.6" r="1.5" fill="#1B1D1F"/><path d="M3 30h26" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
+const logoEl=()=>`<div class="logo">${S.set.logo?`<img src="${S.set.logo}" alt="${esc(coName())}">`:GLYPH+`<span>${esc(coName())}</span>`}</div>`;
+function header(){
+  const u=me();
+  const live=MODE==='staff'&&READY?`<span class="sm b" style="color:${SLOW?'#F2C14E':'#86D39A'};white-space:nowrap">● ${esc(t(SLOW?'offline':'live'))}</span>`:'';
+  if(!u)return `<div class="top">${logoEl()}${live}${langSw()}</div>`;
+  const cabs=cabsOf(u),un=S.notes.filter(n=>n.to===u.id&&!isRead(n,u)).length;
+  return `<div class="top">${logoEl()}
+  ${cabs.length>1?`<label class="sm tlab">${esc(t('cabinet'))} <select class="i" style="width:auto;min-height:40px;font-size:14px" data-f="cab">${cabs.map(c=>`<option value="${c}"${S.cab===c?' selected':''}>${esc(t('r_'+c))}</option>`).join('')}</select></label>`:`<span class="badge">${esc(t('r_'+cabs[0]))}</span>`}
+  <span class="sm b">${esc(u.name)}</span>${live}
+  <button class="btn sm bell" data-a="notes" aria-label="${esc(t('notesT'))}">${BELL}${un?`<b>${un}</b>`:''}</button>
+  ${langSw()}${MODE==='demo'?`<button class="btn sm" data-a="logout">${esc(t('logout'))}</button>`:''}</div>
+  ${V.notesOpen?`<div class="card notes"><h3 style="margin-bottom:8px">${esc(t('notesT'))}</h3>${S.notes.filter(n=>n.to===u.id).slice(0,30).map(n=>`<div class="sm" style="padding:8px 0;border-top:1px solid var(--line)${isRead(n,u)?';color:var(--mute)':''}"><div>${esc(n.txt)}</div><div class="fine">${esc(n.at)}</div></div>`).join('')||`<p class="mute sm">${esc(t('noNotes'))}</p>`}</div>`:''}`;
+}
+const langSw=()=>`<div class="row" style="gap:6px" role="group" aria-label="Til / Язык / Til">${LANGS.map(([l,x])=>`<button class="chip${S.lang===l?' on':''}" data-a="lang" data-v="${l}" aria-pressed="${S.lang===l}" style="min-width:44px">${x}</button>`).join('')}</div>`;
+function specRows(d,c){const it=item(d.model);
+  return `<dt>${esc(t('product'))}</dt><dd>${esc(mName(it))}</dd><dt>${esc(t('finish'))}</dt><dd>${esc(t('f_'+d.finish))}</dd><dt>${esc(t('type'))}</dt><dd>${esc(t(d.type))}${it&&d.type==='int'?' · '+esc(serName(it.ser)):''}</dd>
+  <dt>${esc(t('sizeL'))}</dt><dd>${d.W} × ${d.H} mm · ${esc(t(c.std?'std':'nonstd'))}</dd><dt>${esc(t('Wall'))}</dt><dd>${d.wall}${c.dob?' · '+esc(t('dobor',c.dob.w))+(c.dob.n>1?' × '+c.dob.n:''):''}</dd>
+  <dt>${esc(t('cfg'))}</dt><dd>${esc(t(d.cfg))} · ${c.leaves.map(Math.round).join(' + ')} × ${Math.round(c.lh)}</dd>
+  <dt>${esc(t('hinge'))}</dt><dd>${esc(t(d.hingeSide))} · ${esc(t(d.open))} · ${c.hinges*c.nL} ${esc(t('hingeP').toLowerCase())}</dd>
+  <dt>${esc(t('casing'))}</dt><dd>${esc(t('cas'+d.cas))}</dd>
+  ${d.type==='int'?`<dt>${esc(t('handle'))}</dt><dd>${esc(t('c_'+d.handle))}</dd>`:''}<dt>${esc(t('lock'))}</dt><dd>${esc(t('l_'+d.lock))}</dd>
+  <dt>${esc(t('extras'))}</dt><dd>${[d.inst?t('install'):'',d.dem?t('demount'):''].filter(Boolean).map(esc).join(', ')||'—'}</dd>`}
+function orderText(o){const d=o.design,c=calc(d),it=item(d.model);
+  return [coName()+' · '+t('order')+' '+o.id,t('product')+': '+mName(it)+', '+t('f_'+d.finish)+' ('+t(d.type)+')',
+    t('sizeL')+': '+d.W+' × '+d.H+' mm · '+t(c.std?'std':'nonstd')+' · '+t('Wall')+' '+d.wall,
+    t('cfg')+': '+t(d.cfg)+' · '+t('hinge')+': '+t(d.hingeSide)+' · '+t(d.open),
+    t('casing')+': '+t('cas'+d.cas)+(d.type==='int'?' · '+t('handle')+': '+t('c_'+d.handle):'')+' · '+t('lock')+': '+t('l_'+d.lock),
+    t('estimate')+': '+money(finalPrice(o))+' · '+t('pay')+': '+t('p_'+d.pay),
+    t('client')+': '+(d.contactName||uname(o.cust))+(d.contactTel?', '+d.contactTel:'')+(d.address?', '+d.address:''),
+    d.meas==='ok'?t('exactShort'):t('approxShort'),d.wish?t('wish')+': '+d.wish:'',d.comment||'',S.cab==='customer'?'#PRY1:'+pack(o):''].filter(Boolean).join('\n')}
+// to the company's Telegram if one is set; otherwise Telegram asks the client which chat to send it to
+function tgLink(txt){const tg=String(S.set.tg||'').trim().replace(/^@/,'');
+  if(!tg){const i=txt.indexOf('\n');return 'https://t.me/share/url?url='+encodeURIComponent(i<0?txt:txt.slice(0,i))+'&text='+encodeURIComponent(i<0?'':txt.slice(i+1))}
+  const b=/^\+?\d[\d\s-]{8,}$/.test(tg)?'https://t.me/+'+tg.replace(/\D/g,''):'https://t.me/'+encodeURIComponent(tg);return b+'?text='+encodeURIComponent(txt)}
+/* ---------- views ---------- */
+const vWait=()=>`<div class="wrap"><div class="card stack" style="max-width:560px;margin:40px auto;text-align:center"><div class="spin" aria-hidden="true"></div><p class="b" style="margin:0" role="status">${esc(t('connecting'))}</p>${SLOW?`<p class="sm mute" style="margin:0">${esc(t('slowNet'))}</p>${MODE==='staff'?`<div><button class="btn" data-a="reconnect">${esc(t('retry'))}</button></div>`:''}`:''}</div></div>`;
+function vJoin(){const u=S.users.find(x=>x.id===ME.id);let b;
+  if(PUBNONE)b=ME.owner?`<h1 style="font-size:clamp(26px,4vw,38px)">${esc(t('initDb'))}</h1><p style="margin:0">${esc(t('initDbP'))}</p><div><button class="btn pri" data-a="initDb">${esc(t('initDb'))}</button></div>`:`<p style="margin:0">${esc(t('dbEmptyStaff'))}</p>`;
+  else if(u&&u.bl)b=`<div class="msg e">${esc(t('blocked'))}</div>`;
+  else b=`<h1 style="font-size:clamp(26px,4vw,38px)">${esc(t('joinT'))}</h1><p style="margin:0">${esc(t(ME.owner?'joinOwnerP':'joinP'))}</p>
+    <label class="f">${esc(t('yourName'))}<input class="i" id="jN" value="${esc(ME.name)}" autocomplete="name"></label><label class="f">${esc(t('phone'))}<input class="i" id="jC" inputmode="tel" autocomplete="tel"></label><div><button class="btn pri" data-a="join">${esc(t('join'))}</button></div>`;
+  return `<div class="wrap"><div class="card stack" style="max-width:560px;margin:24px auto">${b}</div></div>`}
+function vLogin(){if(MODE==='wait'||(MODE==='staff'&&!READY))return vWait();if(MODE==='staff')return vJoin();
+  const st=S.set,ct=[st.phone,st.city].filter(Boolean).join(' · ');
+  return `<div class="wrap"><div class="hero"><div class="stack"><h1 style="font-size:clamp(30px,5vw,48px)">${esc(t('loginT'))}</h1><p style="font-size:18px;max-width:34em;margin:0">${esc(t('loginP'))}</p>
+  ${MODE==='demo'?`<div class="row"><button class="btn pri" data-a="auth" data-v="Telegram">${TGI} ${esc(t('tg'))}</button><button class="btn" data-a="auth" data-v="Google">${esc(t('gg'))}</button></div>`:`<div class="row"><button class="btn pri" data-a="cliGo" style="min-height:52px;padding:0 28px">${esc(t('cliStart'))} →</button></div>`}
+  ${ct?`<p class="b" style="margin:0">${esc(coName())} · ${esc(ct)}</p>`:''}
+  ${MODE==='demo'?`<p class="fine" style="margin:0">${esc(t('demoNote'))} ${esc(t('dataLocal'))}</p><div><button class="btn sm" data-a="reset">${esc(t('reset'))}</button></div>`:''}</div>
+  <div class="card" style="padding:12px">${vizEl(HERO,HERO.model,{w:800})}</div></div></div>`;
+}
+function modelGrid(d,list,act){const q=V.mq.toLowerCase();
+  return `<div class="mgrid" data-ks="${act==='model'?'mg':'mg2'}">${list.map(i=>{const f=act==='addVar'?finFor(i,d.finish):i.fin,k=(i.code+' '+t('sy_'+i.style)+' '+serName(i.ser)+' '+t('f_'+i.fin)).toLowerCase(),on=act==='model'?d.model===i.id:d.gens.some(g=>g.m===i.id&&g.f===f);
+    return `<button class="mcard${on?' on':''}" data-a="${act}" data-v="${i.id}" data-q="${esc(k)}" aria-pressed="${on}"${act==='model'&&q&&!k.includes(q)?' hidden':''}><img src="${thumb(i,f)}" alt="" loading="lazy"><span class="b">${esc(i.code)}</span><span class="fine">${esc(t('sy_'+i.style))}</span><span class="fine">${money(priceOf(i,f))}</span></button>`}).join('')}</div>`}
+function pbar(c,s){const nx=s<3?`<button class="btn pri" data-a="step" data-v="${s+1}"${s===2&&c.errs.length?' disabled':''}>${esc(t('next'))} →</button>`:`<button class="btn pri" data-a="submit">${esc(t('send'))}</button>`;
+  return `<div class="pbar"><div><span class="fine">${esc(t('estimate'))}</span><b>${money(c.total)}</b></div>${nx}</div>`}
+function vDesigner(forClient){
+  const d=V.draft,s=V.step;
+  {const m0=item(d.model);if(!m0||(m0.hid&&!d.gens.length)){const m=ofType(d.type)[0];if(m)setModel(d,m.id)}}
+  const c=calc(d),it=item(d.model);
+  const head=`<div class="row"><h1>${esc(forClient?t('forClient'):t('newProject'))}</h1></div><div class="steps" aria-label="${esc(t('step',s))}">${[1,2,3].map(i=>`<i class="${i<=s?'on':''}"></i>`).join('')}</div><p class="mute sm" style="margin:0 0 14px">${esc(t('step',s))} · ${esc(t('s'+s))}</p>`;
+  const all=c.errs.map(e=>({...e,k:'e'})).concat(c.warns.map(w=>({...w,k:w.i?'i':'w'})));
+  const checks=`<div class="stack" style="gap:8px">${all.map((e,i)=>`<div class="msg ${e.k}"><span>${esc(e.m)}</span>${e.fix?`<button class="btn sm right" data-a="fix" data-v="${i}">${esc(e.fix.label)}</button>`:''}</div>`).join('')}${!all.some(e=>e.k!=='i')?`<div class="msg k">${esc(t('check'))}: ${esc(t('allOk'))}</div>`:''}</div>`;
+  const price=`<div class="card stack"><div class="row"><span class="mute">${esc(t('estimate'))}</span><span class="right" style="font-size:26px;font-weight:800">${money(c.total)}</span></div><div class="fine">${esc(t('vatIn',S.set.vat))}. ${esc(t(MODE==='demo'?'demoPrices':'priceNote'))}</div>
+  <details><summary class="sm b">${esc(t('lines'))}</summary><dl class="kv" style="margin-top:8px">${c.lines.map(l=>`<dt>${esc(l.l)}</dt><dd>${money(l.s)}</dd>`).join('')}</dl></details></div>`;
+  if(s===1){
+    const num_=(f,id,l)=>`<label class="f">${esc(t(l))}<input class="i" type="number" inputmode="numeric" data-f="${f}" id="${id}" value="${d[f]}"></label>`;
+    return `<div class="wrap">${head}<div class="cols"><div class="stack">
+      <div class="card stack"><h2>${esc(t('what'))}</h2><div class="chips">${chip(d.type==='int','type','int',t('int'))}${chip(d.type==='ent','type','ent',t('ent'))}</div></div>
+      <div class="card stack"><h2>${esc(t('photo'))}</h2>
+      ${d.photo?`<div class="shot" id="cshot"><img src="${d.photo}" alt="${esc(t('photo'))}" draggable="false"><svg viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"><polygon id="cpoly" points="${d.corners.map(p=>p[0]*1000+','+p[1]*1000).join(' ')}" fill="var(--acc)" fill-opacity=".18" stroke="var(--acc)" stroke-width="4" stroke-dasharray="14 8"/></svg>${d.corners.map((p,i)=>`<button class="h" data-h="${i}" aria-label="${i+1}" style="left:${p[0]*100}%;top:${p[1]*100}%"></button>`).join('')}</div><p class="sm mute" style="margin:0">${esc(t('corners'))}</p>
+      <div class="row"><label class="btn sm">${esc(t('replace'))}<input type="file" accept="image/*" data-f="photo" hidden></label><button class="btn sm" data-a="rmPhoto">${esc(t('removePh'))}</button></div>`
+      :`<label class="btn pri full" style="min-height:56px">${esc(t('addPhoto'))}<input type="file" accept="image/*" capture="environment" data-f="photo" hidden></label><p class="sm mute" style="margin:0">${esc(t('noPhoto'))}</p>`}</div>
+      <div class="card stack"><div class="g3">${num_('W','fW','W')}${num_('H','fH','H')}${num_('wall','fWall','Wall')}</div><p class="fine" style="margin:0">${esc(t('approx'))}</p></div></div>
+      <div class="stack"><div class="card">${scheme(d,c)}</div>${checks}${price}
+      <button class="btn pri full" data-a="step" data-v="2">${esc(t('next'))} → ${esc(t('s2'))}</button></div></div>${pbar(c,1)}</div>`;
+  }
+  if(s===2){
+    const sers=d.type==='int'?SER.filter(k=>k!=='metal'&&ofType('int').some(m=>m.ser===k)):[],list=ofType(d.type).filter(i=>d.type==='ent'||V.mser==='all'||i.ser===V.mser);
+    return `<div class="wrap">${head}<div class="cols"><div class="stack">
+      <div class="card">${vizEl(d,d.model,{w:700})}<p class="fine" style="margin:8px 0 0">${it?esc(mName(it))+' · '+esc(t('f_'+d.finish)):''}</p></div>
+      <div class="card stack"><h3>${esc(t('model'))}</h3>${sers.length?`<div class="chips">${chip(V.mser==='all','mser','all',t('allSer'))}${sers.map(k=>chip(V.mser===k,'mser',k,serName(k))).join('')}</div>`:''}
+      <input class="i" id="fMQ" data-f="mq" type="search" autocomplete="off" placeholder="${esc(t('searchModel'))}" value="${esc(V.mq)}">${modelGrid(d,list,'model')}<p class="fine" id="mqNone" style="margin:0" hidden>${esc(t('noModels'))}</p></div>
+      ${it&&!it.photo?`<div class="card stack"><h3>${esc(t('finish'))}</h3>${swatches('fin',d.finish)}<p class="sm" style="margin:0"><b>${esc(t('f_'+d.finish))}</b> · ${money(priceOf(it,d.finish))}</p></div>`:''}
+      <div class="card stack"><h3>${esc(t('cfg'))}</h3><div class="chips">${['single','half','double'].map(x=>chip(d.cfg===x,'cfg',x,t(x))).join('')}</div>
+      <h3>${esc(t('hinge'))}</h3><div class="chips">${['left','right'].map(x=>chip(d.hingeSide===x,'hs',x,t(x))).join('')}</div>
+      <h3>${esc(t('opening'))}</h3><div class="chips">${['toYou','away'].map(x=>chip(d.open===x,'open',x,t(x))).join('')}</div>
+      <h3>${esc(t('casing'))}</h3><div class="chips">${(d.type==='ent'?[0,1]:[0,1,2]).map(x=>chip(d.cas===x,'cas',x,t('cas'+x))).join('')}</div>
+      ${d.type==='int'?`<h3>${esc(t('handle'))}</h3><div class="row">${HC.map(h=>`<button class="sw${d.handle===h.id?' on':''}" style="background:${h.hex}" data-a="handle" data-v="${h.id}" aria-label="${esc(t('c_'+h.id))}" aria-pressed="${d.handle===h.id}" title="${esc(t('c_'+h.id))}"></button>`).join('')}<span class="sm b">${esc(t('c_'+d.handle))}</span></div>`:`<p class="fine" style="margin:0">${esc(t('entIncl'))}</p>`}
+      <h3>${esc(t('lock'))}</h3><div class="chips">${(d.type==='ent'?['std','digital']:['magnit','key','wc']).map(x=>chip(d.lock===x,'lock',x,t('l_'+x))).join('')}</div>
+      <h3>${esc(t('extras'))}</h3><div class="chips">${chip(d.inst,'tog','inst',t('install'))}${chip(d.dem,'tog','dem',t('demount'))}</div></div>
+      <div class="card stack"><label class="f">${esc(t('wish'))}<textarea class="i" data-f="wish" id="fWish" placeholder="${esc(t('wishPh'))}">${esc(d.wish)}</textarea></label></div></div>
+      <div class="stack"><div class="card">${scheme(d,c)}</div>${checks}${price}
+      <div class="g2"><button class="btn" data-a="step" data-v="1">← ${esc(t('back'))}</button><button class="btn pri" data-a="step" data-v="3"${c.errs.length?' disabled':''}>${esc(t('next'))} →</button></div></div></div>${pbar(c,2)}</div>`;
+  }
+  const cur=d.gens[d.cur],ci=cur&&item(cur.m);
+  const block=V.busy?`<div class="card stack"><p class="b" style="margin:0">${esc(t('vizing'))}</p><div class="prog"><i id="busyBar" style="width:${V.busy.p}%"></i></div><p class="sm mute" id="busySt" style="margin:0">${esc(t('stages')[0])}</p></div>`
+    :cur?`<div class="card stack">${vizEl(d,cur.m,{ba:true,f:cur.f})}<p class="fine" style="margin:0">${esc(t('vizNote'))}</p>
+      ${d.gens.length>1?`<h3>${esc(t('variants'))}</h3><div class="thumbs" data-ks="th">${d.gens.map((g,i)=>{const gi=item(g.m);return `<button class="${d.cur===i?'on':''}" data-a="pickGen" data-v="${i}" aria-pressed="${d.cur===i}" aria-label="${esc(gi?gi.code:'')} ${esc(t('f_'+g.f))}">${vizEl(d,g.m,{w:260,f:g.f})}<span class="sm b">${esc(gi?gi.code:'')}${d.sel===i?' ✓':''}</span><span class="fine">${esc(t('f_'+g.f))}</span></button>`}).join('')}</div>`:''}
+      ${ci&&!ci.photo?`<h3>${esc(t('tryFin'))}</h3>${swatches('genFin',cur.f)}`:''}
+      <div class="g2"><button class="btn${d.sel===d.cur?' pri':''}" data-a="like">${esc(t('like'))}</button><button class="btn" data-a="compare">${esc(t('compare'))}</button></div>
+      <button class="btn" data-a="dl">${esc(t('dl'))}</button></div>`
+    :`<div class="card stack"><div class="shot"><img src="${d.photo||ROOMURL}" alt="${esc(t('photo'))}" draggable="false"></div><button class="btn pri full" data-a="gen" style="min-height:52px">${esc(t('viz'))}</button></div>`;
+  return `<div class="wrap">${head}<div class="cols"><div class="stack">${block}</div>
+    <div class="stack"><div class="card stack"><h3>${esc(t('spec'))}</h3><dl class="kv">${specRows(d,c)}<dt>${esc(t('estimate'))}</dt><dd>${money(c.total)}</dd></dl></div>
+    <div class="card stack"><h3>${esc(t('measure'))}</h3><div class="chips">${chip(d.meas==='need','meas','need',t('mNeed'))}${chip(d.meas==='ok','meas','ok',t('mOk'))}</div>
+    <h3>${esc(t('contact'))}</h3><div class="g2"><label class="f">${esc(t('name'))}<input class="i" data-f="contactName" id="fCN" value="${esc(d.contactName)}" autocomplete="name"></label><label class="f">${esc(t('phone'))}<input class="i" data-f="contactTel" id="fCT" value="${esc(d.contactTel)}" autocomplete="tel"></label></div>
+    <label class="f">${esc(t('address'))}<input class="i" data-f="address" id="fAd" value="${esc(d.address)}" autocomplete="street-address"></label>
+    <label class="f">${esc(t('comment'))}<textarea class="i" data-f="comment" id="fCm">${esc(d.comment)}</textarea></label>
+    <h3>${esc(t('pay'))}</h3><div class="chips">${['cash','card','nasiya'].map(x=>chip(d.pay===x,'pay',x,t('p_'+x))).join('')}</div>${d.pay==='nasiya'?`<p class="sm" style="margin:0">${esc(nasiya(c.total))}</p>`:''}</div>
+    <div class="g2"><button class="btn" data-a="step" data-v="2">← ${esc(t('back'))}</button><button class="btn pri" data-a="submit">${esc(t('send'))}</button></div></div></div>${pbar(c,3)}</div>`;
+}
+function ordersTable(list,cols){
+  if(!list.length)return `<p class="mute">${esc(t('empty'))}</p>`;
+  return `<div class="scroll"><table class="st"><thead><tr><th>${esc(t('order'))}</th>${cols.includes('client')?`<th>${esc(t('client'))}</th>`:''}<th>${esc(t('product'))}</th><th class="n">${esc(t('total'))}</th><th>${esc(t('status'))}</th>${cols.includes('seller')?`<th>${esc(t('seller'))}</th>`:''}<th></th></tr></thead><tbody>
+  ${list.map(o=>{const it=item(o.design.model);return `<tr><td data-l="${esc(t('order'))}" class="b">${esc(o.id)}<div class="fine">${esc(o.at)}</div></td>${cols.includes('client')?`<td data-l="${esc(t('client'))}">${esc(o.design.contactName||uname(o.cust))}</td>`:''}<td data-l="${esc(t('product'))}"><div class="row" style="flex-wrap:nowrap;gap:8px">${it?`<img class="mth" src="${thumb(it,o.design.finish)}" alt="" loading="lazy">`:''}<span>${esc(prodName(o.design))}</span></div></td><td class="n" data-l="${esc(t('total'))}">${money(finalPrice(o))}</td><td data-l="${esc(t('status'))}">${badge(o.st)}${o.quote.pend?` <span class="badge w">%</span>`:''}${o.factory?` <span class="badge n">${esc(t('nonstd'))}</span>`:''}${MODE==='client'&&o.tg?' <span class="badge o">Telegram ✓</span>':''}</td>
+  ${cols.includes('seller')?`<td data-l="${esc(t('seller'))}"><select class="i" style="min-height:38px;font-size:14px" data-f="assign" data-o="${esc(o.id)}" aria-label="${esc(t('seller'))} ${esc(o.id)}"><option value="">${esc(t('unassigned'))}</option>${usersWith('seller').map(id=>`<option value="${id}"${o.seller===id?' selected':''}>${esc(uname(id))}</option>`).join('')}</select></td>`:''}
+  <td><button class="btn sm" data-a="openOrder" data-v="${esc(o.id)}">${esc(t('open'))}</button></td></tr>`}).join('')}</tbody></table></div>`;
+}
+const SELLER_NEXT={assigned:['in_work'],in_work:['measure'],measure:[],quote_sent:['agreed'],production:[],ready:['done']};
+const tgCard=o=>o.tg?`<div class="msg k" style="margin-bottom:14px">${esc(t('tgDone'))}</div>`:`<div class="card stack" style="margin-bottom:14px;border:2px solid var(--acc)"><h2>${esc(t('toShopT'))}</h2><p style="margin:0">${esc(t('toShopP'))}</p><a class="btn pri full" style="min-height:56px" href="${esc(tgLink(orderText(o)))}" target="_blank" rel="noopener" data-tg="${esc(o.id)}">${TGI} ${esc(t('tgSend'))}</a></div>`;
+function vOrder(o){
+  const d=o.design,c=calc(d),u=me(),cab=S.cab,canStaff=cab!=='customer',acts=[];
+  if(cab==='customer'){if(o.st==='quote_sent')acts.push(`<button class="btn pri" data-a="setSt" data-v="agreed">${esc(t('accept'))}</button>`);if(['new','assigned','in_work','measure','quote_sent'].includes(o.st))acts.push(`<button class="btn bad" data-a="setSt" data-v="cancelled">${esc(t('cancel'))}</button>`)}
+  if(cab==='seller'&&o.seller===u.id){const lab={in_work:'take',measure:'toMeasure',agreed:'clientAgreed',done:'markDone'};(SELLER_NEXT[o.st]||[]).forEach(s=>acts.push(`<button class="btn pri" data-a="setSt" data-v="${s}">${esc(t(lab[s]))}</button>`));if(o.st==='production')acts.push(`<button class="btn pri" data-a="setSt" data-v="ready">${esc(t('markReady'))}</button>`);if(!['production','ready','done','cancelled'].includes(o.st))acts.push(`<button class="btn bad" data-a="setSt" data-v="cancelled">${esc(t('cancel'))}</button>`)}
+  if(cab==='warehouse'&&o.st==='agreed')acts.push(`<button class="btn pri" data-a="pickOrder" data-v="${esc(o.id)}">${esc(t('pick'))}</button>`);
+  const quoteForm=(cab==='seller'&&o.seller===u.id&&['in_work','measure'].includes(o.st))?`<div class="card stack"><h3>${esc(t('quote'))}</h3><div class="g2"><label class="f">${esc(t('qPrice'))}<input class="i" type="number" id="qP" value="${o.quote.price||o.est}"></label><label class="f">${esc(t('disc'))}<input class="i" type="number" id="qD" value="${o.quote.disc||0}" min="0" max="50"></label></div><p class="fine" style="margin:0">${esc(t('discReq',S.set.discLimit))}</p><button class="btn pri" data-a="sendQuote">${esc(t('sendQ'))}</button></div>`:'';
+  const adm=cab==='admin'?`<div class="card stack"><label class="f">${esc(t('seller'))}<select class="i" data-f="assign" data-o="${esc(o.id)}"><option value="">${esc(t('unassigned'))}</option>${usersWith('seller').map(id=>`<option value="${id}"${o.seller===id?' selected':''}>${esc(uname(id))}</option>`).join('')}</select></label>
+    ${o.quote.pend?`<div class="msg w">${esc(t('nDisc',o.id,o.quote.disc))}<button class="btn sm right" data-a="approveDisc">${esc(t('approveDisc'))}</button></div>`:''}
+    <div class="row"><select class="i" id="admSt" style="flex:1" aria-label="${esc(t('status'))}">${STS.map(s=>`<option value="${s}"${o.st===s?' selected':''}>${esc(t('st_'+s))}</option>`).join('')}</select><button class="btn" data-a="admSt">${esc(t('setSt'))}</button></div></div>`:'';
+  const stockBox=canStaff?`<div class="card"><h3 style="margin-bottom:8px">${esc(t('stockCheck'))}${o.res?' · <span class="badge">'+esc(t('reserved'))+'</span>':''}</h3>${o.factory?`<div class="msg w" style="margin-bottom:8px">${esc(t('factory'))}</div>`:''}<div class="scroll"><table><thead><tr><th>${esc(t('item'))}</th><th class="n">${esc(t('order'))}</th><th class="n">${esc(t('avail'))}</th></tr></thead><tbody>${Object.keys(o.bom).map(id=>{const s=S.stock[id]||{q:0,r:0},av=s.q-s.r+(o.res?o.bom[id]:0),bad=av<o.bom[id];return `<tr class="${bad?'neg':''}"><td>${esc(skuName(id))}</td><td class="n">${num(o.bom[id],2)} ${esc(t(skuUnit(id)))}</td><td class="n">${num(av,2)}</td></tr>`}).join('')}</tbody></table></div></div>`:'';
+  const coms=o.com.filter(x=>canStaff||!x.int),fp=finalPrice(o);
+  return `<div class="wrap"><div class="row" style="margin-bottom:14px"><button class="btn sm" data-a="closeOrder">← ${esc(t('back'))}</button><h1>${esc(t('order'))} ${esc(o.id)}</h1>${badge(o.st)}</div>${MODE==='client'?tgCard(o):''}
+  <div class="cols"><div class="stack"><div class="card stack">${vizEl(d,d.model,{w:900})}<div class="row"><a class="btn pri" href="${esc(tgLink(orderText(o)))}" target="_blank" rel="noopener" data-tg="${esc(o.id)}">${TGI} ${esc(t('tgSend'))}</a><button class="btn" data-a="dl">${esc(t('dl'))}</button></div></div>
+   <div class="card stack"><h3>${esc(t('spec'))}</h3><dl class="kv"><dt>${esc(t('client'))}</dt><dd>${esc(d.contactName||uname(o.cust))}${d.contactTel?' · '+esc(d.contactTel):''}</dd>${d.address?`<dt>${esc(t('address'))}</dt><dd>${esc(d.address)}</dd>`:''}${specRows(d,c)}
+   <dt>${esc(t('measure'))}</dt><dd>${esc(d.meas==='ok'?t('exactShort'):t('approxShort'))}</dd><dt>${esc(t('estimate'))}</dt><dd>${money(o.est)}</dd>${o.cest&&o.cest!==o.est&&canStaff?`<dt>${esc(t('cliEst'))}</dt><dd>${money(o.cest)}</dd>`:''}${o.quote.price?`<dt>${esc(t('quote'))}</dt><dd>${money(fp)}${o.quote.disc?' (−'+o.quote.disc+'%)':''}</dd>`:''}
+   <dt>${esc(t('pay'))}</dt><dd>${esc(t('p_'+d.pay))}</dd>${d.pay==='nasiya'?`<dt></dt><dd class="sm">${esc(nasiya(fp))}</dd>`:''}<dt>${esc(t('seller'))}</dt><dd>${esc(o.seller?uname(o.seller):t('unassigned'))}</dd></dl>${d.wish?`<p class="sm mute" style="margin:0">${esc(t('wish'))}: «${esc(d.wish)}»</p>`:''}${d.comment?`<p class="sm" style="margin:0">${esc(d.comment)}</p>`:''}</div>
+   <div class="card">${scheme(d,c)}</div>${stockBox}</div>
+  <div class="stack">${acts.length?`<div class="card row">${acts.join('')}</div>`:''}${o.quote.pend&&cab!=='admin'?`<div class="msg w">${esc(t('discWait'))}</div>`:''}${quoteForm}${adm}
+   ${MODE==='client'?'':`<div class="card stack"><h3>${esc(t('comments'))}</h3>${coms.map(x=>`<div class="sm" style="border-top:1px solid var(--line);padding-top:8px"><b>${esc(x.by)}</b> <span class="fine">${esc(x.at)}${x.int?' · '+esc(t('internal')):''}</span><div>${esc(x.txt)}</div></div>`).join('')||`<p class="mute sm" style="margin:0">${esc(t('empty'))}</p>`}
+    <textarea class="i" id="comTxt" aria-label="${esc(t('comments'))}"></textarea>${canStaff?`<label class="row sm"><input type="checkbox" id="comInt" style="width:24px;height:24px"> ${esc(t('internal'))}</label>`:''}<button class="btn" data-a="comment">${esc(t('addComment'))}</button></div>`}
+   <div class="card"><h3 style="margin-bottom:8px">${esc(t('history'))}</h3>${o.hist.slice().reverse().map(h=>`<div class="sm row" style="padding:4px 0">${badge(h.st)}<span class="mute">${esc(h.at)} · ${esc(h.by)}</span></div>`).join('')}</div></div></div></div>`;
+}
+function vCustomer(){
+  const tabs=`<div class="tabs" role="tablist">${['design','mine'].map(x=>`<button class="tab${V.tab===x?' on':''}" role="tab" aria-selected="${V.tab===x}" data-a="tab" data-v="${x}">${esc(t(x==='design'?'newProject':'myOrders'))}</button>`).join('')}</div>`;
+  const wait=MODE==='staff'?`<div class="msg i" style="margin-bottom:12px">${esc(t('pendingRole'))}</div>`:'';
+  if(V.tab==='mine')return `<div class="wrap">${tabs}${wait}<div class="card">${ordersTable(S.orders.filter(o=>o.cust===S.me).slice().reverse(),[])}</div></div>`;
+  return `<div class="wrap" style="padding-bottom:0">${tabs}${wait}</div>`+vDesigner(false);
+}
+function vSeller(){
+  const tabs=`<div class="tabs">${['mine','clients','design'].map(x=>`<button class="tab${V.tab===x?' on':''}" data-a="tab" data-v="${x}">${esc(t(x==='mine'?'orders':x==='clients'?'clientsTab':'forClient'))}</button>`).join('')}</div>`;
+  if(V.tab==='design')return `<div class="wrap" style="padding-bottom:0">${tabs}</div>`+vDesigner(true);
+  if(V.tab==='clients')return `<div class="wrap">${tabs}${vClients(S.orders.filter(o=>o.seller===S.me))}</div>`;
+  return `<div class="wrap">${tabs}${howCard()}<div class="card stack"><div class="row">${ordBtns()}</div>${ordersTable(S.orders.filter(o=>o.seller===S.me).slice().reverse(),['client'])}</div></div>`;
+}
+function vStock(){
+  const f=V.filter,q=V.q.toLowerCase(),ids=Object.keys(S.stock).filter(id=>id[0]!=='m'||item(id.slice(2))).filter(id=>{const s=S.stock[id];return f==='low'?s.q-s.r<s.min:f==='m'?id[0]==='m':f==='p'?id[0]!=='m':true}).filter(id=>!q||skuName(id).toLowerCase().includes(q)).sort((a,b)=>{const lo=id=>{const s=S.stock[id];return s.q-s.r<s.min?0:1};return lo(a)-lo(b)});
+  const pick=S.orders.filter(o=>o.st==='agreed');
+  return `<div class="stack">${pick.length?`<div class="card"><h2 style="margin-bottom:10px">${esc(t('pickList'))}</h2>${ordersTable(pick,['client'])}</div>`:''}
+  <div class="card stack"><div class="row"><h2>${esc(t('stock'))}</h2><input class="i right" style="max-width:260px" id="fQ" data-f="q" type="search" placeholder="${esc(t('search'))}" value="${esc(V.q)}"></div>
+  <div class="chips">${[['all','all'],['low','low'],['m','models'],['p','parts']].map(([k,l])=>chip(f===k,'filter',k,t(l))).join('')}</div>
+  <div class="scroll"><table class="st"><thead><tr><th>${esc(t('item'))}</th><th class="n">${esc(t('onHand'))}</th><th class="n">${esc(t('res'))}</th><th class="n">${esc(t('avail'))}</th><th class="n">${esc(t('min'))}</th><th>${esc(t('receipt'))} / ${esc(t('inventory'))}</th></tr></thead><tbody>
+  ${ids.map(id=>{const s=S.stock[id],av=s.q-s.r,mi=id[0]==='m'?item(id.slice(2)):null;return `<tr class="${av<0?'neg':av<s.min?'low':''}"><td data-l="${esc(t('item'))}"><div class="row" style="flex-wrap:nowrap;gap:8px">${mi?`<img class="mth" src="${thumb(mi,mi.fin)}" alt="" loading="lazy">`:''}<div><div class="b">${esc(skuName(id))}</div><div class="fine">${esc(id)} · ${esc(t(skuUnit(id)))}</div></div></div></td><td class="n" data-l="${esc(t('onHand'))}">${num(s.q)}</td><td class="n" data-l="${esc(t('res'))}">${num(s.r)}</td><td class="n b" data-l="${esc(t('avail'))}">${num(av)}</td><td class="n" data-l="${esc(t('min'))}">${s.min}</td>
+  <td data-l="${esc(t('receipt'))}"><div class="row" style="flex-wrap:nowrap"><input class="i" type="number" step="1" style="width:90px" id="rq-${esc(id)}" aria-label="${esc(t('receipt'))} ${esc(skuName(id))}"><button class="btn sm" data-a="receipt" data-v="${esc(id)}" aria-label="${esc(t('receipt'))}">+</button><button class="btn sm" data-a="invent" data-v="${esc(id)}" title="${esc(t('inventory'))}" aria-label="${esc(t('inventory'))}">=</button></div></td></tr>`}).join('')}</tbody></table></div>
+  <p class="fine" style="margin:0">«+» — ${esc(t('receipt'))}, «=» — ${esc(t('inventory'))} (${esc(t('fact'))}).</p></div>
+  <div class="card"><h3 style="margin-bottom:8px">${esc(t('moves'))}</h3>${S.moves.slice(0,40).map(m=>`<div class="sm row" style="padding:5px 0;border-top:1px solid var(--line)"><span class="badge n">${esc(m.type)}</span><span>${esc(skuName(m.sku))}</span><span class="b">${m.q>0?'+':''}${num(m.q)}</span><span class="fine right">${esc(m.at)} · ${esc(m.by)}${m.o?' · '+esc(m.o):''}</span></div>`).join('')||`<p class="mute sm">${esc(t('empty'))}</p>`}</div></div>`;
+}
+function vCatalog(){const c=S.cat,mt=V.mtype,inp=(path,val,l)=>path.startsWith('fk.')?`<input class="i" type="number" step="any" style="max-width:150px;text-align:right" data-f="cat" data-p="${path}" value="${val??''}" aria-label="${esc(l)}">`:`<input class="i" inputmode="numeric" autocomplete="off" style="max-width:150px;text-align:right;font-weight:700" data-f="cat" data-p="${path}" value="${val==null?'':nf(val)}" aria-label="${esc(l)}">`,kv=rows=>`<dl class="kv">${rows.map(([l,p,v])=>`<dt>${esc(l)}</dt><dd>${inp(p,v,l)}</dd>`).join('')}</dl>`;
+  const sel=(m,k,opts,lab)=>`<label class="f">${esc(lab)}<select class="i" data-f="mdl" data-id="${m.id}" data-k="${k}">${opts.map(([v,l])=>`<option value="${v}"${v===m[k]?' selected':''}>${esc(l)}</option>`).join('')}</select></label>`;
+  const rows=c.models.filter(m=>m.type===mt).map(m=>{const op=V.mopen===m.id;return `<div class="mrow${m.hid?' hid':''}"><div class="mline"><button class="msum" data-a="mopen" data-v="${m.id}" aria-expanded="${op}"><img class="mimg" src="${thumb(m,m.fin)}" alt=""><span style="flex:1;min-width:0"><span class="b">${esc(m.code)}</span>${m.hid?` <span class="badge x">${esc(t('hiddenM'))}</span>`:''}<br><span class="fine">${esc(t('sy_'+m.style))} · ${esc(m.photo?t('mPhoto'):t('f_'+m.fin))}</span></span><span aria-hidden="true" class="mute">${op?'▲':'▼'}</span></button><label class="pin"><input class="i" inputmode="numeric" autocomplete="off" data-f="mdl" data-id="${m.id}" data-k="price" value="${nf(m.price)}" aria-label="${esc(m.code)} · ${esc(t('price'))}"><span class="fine">${esc(t('sum'))}</span></label></div>
+    ${op?`<div class="mbody stack" style="gap:10px"><div class="g3">
+      <label class="f">${esc(t('code'))}<input class="i" data-f="mdl" data-id="${m.id}" data-k="code" value="${esc(m.code)}"></label>
+      ${sel(m,'ser',(mt==='ent'?['metal']:SER.filter(s=>s!=='metal')).map(s=>[s,serName(s)]),t('series'))}
+      ${sel(m,'style',STY[mt].map(s=>[s,t('sy_'+s)]),t('style'))}
+      ${sel(m,'fin',FIN.map(F=>[F.id,t('f_'+F.id)]),t('defFin'))}
+      <label class="row sm b" style="align-self:end;min-height:44px;gap:8px"><input type="checkbox" data-f="mdl" data-id="${m.id}" data-k="hid"${m.hid?' checked':''}> ${esc(t('hiddenM'))}</label></div>
+    <div class="row"><span class="badge n">${esc(m.photo?t('mPhoto'):t('drawn'))}</span><label class="btn sm">${esc(t(m.photo?'replace':'mPhotoAdd'))}<input type="file" accept="image/*" data-f="mphoto" data-id="${m.id}" hidden></label>${m.photo?`<button class="btn sm" data-a="rmMPhoto" data-v="${m.id}">${esc(t('mPhotoRm'))}</button>`:''}<button class="btn sm bad right" data-a="delModel" data-v="${m.id}">${esc(t('delModel'))}</button></div></div>`:''}</div>`}).join('');
+  return `<div class="stack"><div class="card stack"><div class="row"><h2>${esc(t('modelP'))}</h2><div class="chips">${chip(mt==='int','mtype','int',t('int'))}${chip(mt==='ent','mtype','ent',t('ent'))}</div><button class="btn pri right" data-a="addModel" data-v="${mt}">+ ${esc(t('addModel'))}</button></div>
+    <p class="msg k" style="margin:0">${esc(t('priceHint'))}</p><div>${rows}</div><p class="fine" style="margin:0">${esc(t('mPhotoNote'))}</p></div>
+    <div class="g2 g2m" style="align-items:start"><div class="card stack"><h3>${esc(t('partsP'))}</h3>${kv([[t('frame'),'parts.frame',c.parts.frame],[t('casingP'),'parts.casing',c.parts.casing],[t('dobor',100),'parts.d100',c.parts.d100],[t('dobor',150),'parts.d150',c.parts.d150],[t('dobor',200),'parts.d200',c.parts.d200],[t('hingeP'),'parts.hinge',c.parts.hinge]])}</div>
+      <div class="card stack"><h3>${esc(t('handle'))}</h3>${kv(HC.map(h=>[t('c_'+h.id),'handles.'+h.id,c.handles[h.id]]))}
+      <h3>${esc(t('lock'))}</h3>${kv(['magnit','key','wc','digital'].map(k=>[t('l_'+k),'locks.'+k,c.locks[k]]))}
+      <h3>${esc(t('svcP'))}</h3>${kv([[t('instI'),'svc.instI',c.svc.instI],[t('instE'),'svc.instE',c.svc.instE],[t('demP'),'svc.dem',c.svc.dem],[t('delivP'),'svc.deliv',c.svc.deliv]])}</div></div>
+    <details class="card"><summary class="b" style="cursor:pointer">${esc(t('finK'))}</summary><div style="margin-top:12px">${kv(FIN.map(F=>[t('f_'+F.id),'fk.'+F.id,c.fk[F.id]]))}</div></details></div>`}
+function vSettings(){const st=S.set,sup=has(me(),'superadmin'),inp=k=>`<label class="f">${esc(t(k))}<input class="i" type="number" data-f="set" data-p="${k}" value="${st[k]}"></label>`;
+  return `<div class="stack"><div class="card stack"><h2>${esc(t('company'))}</h2><div class="g2 g2m">
+    <label class="f">${esc(t('coName'))}<input class="i" data-f="co" data-p="co" value="${esc(st.co)}" autocomplete="organization"></label>
+    <label class="f">${esc(t('coPhone'))}<input class="i" data-f="co" data-p="phone" value="${esc(st.phone)}" inputmode="tel" autocomplete="tel"></label>
+    <label class="f">${esc(t('coCity'))}<input class="i" data-f="co" data-p="city" value="${esc(st.city)}"></label>
+    <label class="f">${esc(t('tgTo'))}<input class="i" data-f="co" data-p="tg" value="${esc(st.tg)}" placeholder="@username"${sup?'':' disabled'}></label></div>
+    <p class="fine" style="margin:0">${esc(t('tgNote'))} ${esc(t('tgTo'))}: ${esc(t('r_superadmin'))}.</p>
+    <h3>${esc(t('logo'))}</h3><div class="row"><span class="logoPrev">${st.logo?`<img src="${st.logo}" alt="${esc(coName())}">`:GLYPH+`<span>${esc(coName())}</span>`}</span><label class="btn sm">${esc(t('logoAdd'))}<input type="file" accept="image/*" data-f="logo" hidden></label>${st.logo?`<button class="btn sm" data-a="rmLogo">${esc(t('logoRm'))}</button>`:''}</div>
+    <p class="fine" style="margin:0">${esc(t('coNote'))}</p></div>
+  <div class="card stack"><h2>${esc(t('settings'))}</h2><div class="g3">${['nsPct','nsDays','discLimit','vat','round','prepay','months','boxI','boxE'].map(inp).join('')}</div>
+    ${MODE==='demo'?`<div><button class="btn bad" data-a="reset">${esc(t('reset'))}</button></div>`:''}</div></div>`}
+function fmtTel(v){const x=String(v||'').trim(),d=x.replace(/\D/g,''),n=d.length===9?'998'+d:d;return n.length===12&&n.startsWith('998')?'+998 '+n.slice(3,5)+' '+n.slice(5,8)+' '+n.slice(8,10)+' '+n.slice(10):x}
+function setupCard(u){const st=S.set,sup=has(u,'superadmin');if(V.setupHide||!isAdm(u)||(st.phone&&st.city&&(st.tg||!sup)))return '';
+  return `<div class="card stack" style="margin-bottom:14px;border:2px solid var(--acc)"><h2>${esc(t('setupT'))}</h2><p class="sm" style="margin:0">${esc(t('setupP'))}</p>
+  <div class="g3"><label class="f">${esc(t('coPhone'))}<input class="i" id="suP" inputmode="tel" autocomplete="tel" placeholder="90 123 45 67" value="${esc(st.phone)}"></label><label class="f">${esc(t('coCity'))}<input class="i" id="suC" value="${esc(st.city)}"></label>${sup?`<label class="f">${esc(t('tgTo'))}<input class="i" id="suT" placeholder="@username" value="${esc(st.tg)}"></label>`:''}</div>
+  <div class="row"><button class="btn pri" data-a="setup" style="min-height:52px;padding:0 28px">${esc(t('saveBtn'))}</button><button class="btn" data-a="setupHide">${esc(t('laterBtn'))}</button></div></div>`}
+const HOWK='proyom-how-v1';let HOWH=!!lsGet(HOWK);
+function howCard(){if(HOWH)return '';const tg=S.set.tg||'—';
+  return `<div class="card stack" style="margin-bottom:14px;border:2px solid var(--acc)"><h2>${esc(t('howT'))}</h2><ol class="how">
+  <li>${esc(t('how1',tg))}</li><li>${esc(t('how2',t('importTg')))}</li><li>${esc(t('how3',t('orders'),t('clientsTab')))}</li><li>${esc(t('how4',t('newOrdT')))}</li></ol>
+  <div class="row"><button class="btn pri" data-a="howHide">${esc(t('gotIt'))}</button></div></div>`}
+const howBtn=()=>HOWH?`<button class="btn sm" data-a="howShow">${esc(t('howT'))}</button>`:'';
+const ordBtns=()=>`<button class="btn pri sm right" data-a="newOrd">+ ${esc(t('newOrdT'))}</button><button class="btn sm" data-a="imp">${TGI} ${esc(t('importTg'))}</button>${howBtn()}`;
+function vClients(list){const q=V.q.toLowerCase(),G=new Map();
+  list.slice().reverse().forEach(o=>{const d=o.design,nm=(d.contactName||uname(o.cust)||'—').trim(),dg=String(d.contactTel||'').replace(/\D/g,''),key=dg.length>=7?'t'+dg.slice(-9):'n'+nm.toLowerCase();
+    let g=G.get(key);if(!g){g={name:nm,tel:d.contactTel||'',addr:d.address||'',orders:[],sum:0};G.set(key,g)}else{if(nm!=='—'&&nm.length>g.name.length)g.name=nm;if(!g.addr&&d.address)g.addr=d.address}
+    g.orders.push(o);if(o.st!=='cancelled')g.sum+=finalPrice(o)});
+  const all=[...G.values()],rows=all.filter(g=>!q||(g.name+' '+g.tel+' '+g.addr).toLowerCase().includes(q));
+  const telA=v=>{const d=String(v).replace(/\D/g,'');return d.length>=9?`<a href="tel:+${d.length===9?'998'+d:d}">${esc(v)}</a>`:esc(v||'—')};
+  return `<div class="card stack"><div class="row"><h2>${esc(t('clientsTab'))} · ${all.length}</h2><input class="i right" style="max-width:260px" id="fQ" data-f="q" type="search" placeholder="${esc(t('search'))}" value="${esc(V.q)}"></div>
+  ${all.length?rows.map(g=>`<div class="crow"><div style="min-width:0"><div class="b">${esc(g.name)}</div><div class="fine">${telA(g.tel)}${g.addr?' · '+esc(g.addr):''}</div></div>
+    <div class="cord">${g.orders.map(o=>`<button class="btn sm" data-a="openOrder" data-v="${esc(o.id)}">${esc(o.id)} ${badge(o.st)}</button>`).join('')}</div>
+    <div class="csum"><div class="b">${money(g.sum)}</div><div class="fine">${esc(t('cliCount',g.orders.length))} · ${esc((g.orders[0].at||'').split(' ')[0])}</div></div></div>`).join('')||`<p class="mute">${esc(t('empty'))}</p>`
+  :`<p class="mute" style="margin:0">${esc(t('noClients'))}</p>`}</div>`}
+function saveNewOrd(){const g=id=>(document.getElementById(id)||{}).value||'',n=g('noN').trim();if(!n){toast(t('needCliName'),true);const e=document.getElementById('noN');if(e)e.focus();return false}
+  const it=item(g('noM'));if(!it){toast(t('noModels'),true);return false}
+  const d=newDraft(it.type);setModel(d,it.id,g('noF')||undefined);d.contactName=n;d.contactTel=fmtTel(g('noT'));d.address=g('noA').trim();d.comment=g('noC').trim();
+  const u=me(),sel=S.cab==='seller',no=nextNo(),o=mkOrder(d,null,no,sel?'in_work':'new',sel?u.id:null);o.hist[0].by=u?u.name:'—';S.orders.push(o);
+  log(no+': '+t('newOrdT')+' — '+n+', '+prodName(o.design)+', '+money(o.est));notify(usersWith('admin').concat(usersWith('superadmin')).filter(id=>id!==S.me),t('nNew',no));
+  V.modal=null;V.order=no;window.scrollTo(0,0);toast(t('ordSaved',no));save();return true}
+function vAdmin(){
+  const u=me(),sup=has(u,'superadmin'),T=['orders','clients','catalog','users','stock','settings','audit'],un=S.orders.filter(o=>!o.seller&&o.st==='new').length;
+  const tabs=`<div class="tabs">${T.map(x=>`<button class="tab${V.tab===x?' on':''}" data-a="tab" data-v="${x}">${esc(t(x==='catalog'?'pricesTab':x==='clients'?'clientsTab':x))}${x==='orders'&&un?' · '+un:''}</button>`).join('')}</div>`;
+  let body='';
+  if(V.tab==='orders'){const f=V.filter,list=S.orders.filter(o=>f==='un'?!o.seller&&!['done','cancelled'].includes(o.st):f==='act'?!['done','cancelled'].includes(o.st):true).slice().reverse();
+    body=`${howCard()}<div class="card stack"><div class="row"><div class="chips">${chip(f==='all','filter','all',t('all'))}${chip(f==='un','filter','un',t('unassigned'))}${chip(f==='act','filter','act',t('st_in_work'))}</div>${ordBtns()}</div>${ordersTable(list,['client','seller'])}</div>`}
+  if(V.tab==='users'){const q=V.q.toLowerCase(),list=S.users.filter(x=>!q||(x.name+x.contact).toLowerCase().includes(q));
+    body=`<div class="card stack"><div class="row"><input class="i" style="max-width:320px" id="fQ" data-f="q" type="search" placeholder="${esc(t('search'))}" value="${esc(V.q)}"><button class="btn pri right" data-a="invite">${esc(t('invite'))}</button></div>
+    <div class="scroll"><table class="st"><thead><tr><th>${esc(t('name'))}</th><th>${esc(t('via'))}</th><th>${esc(t('roles'))}</th><th>${esc(t('status'))}</th><th></th></tr></thead><tbody>
+    ${list.map(x=>{const prot=isAdm(x)&&!sup;return `<tr><td data-l="${esc(t('name'))}"><div class="b">${esc(x.name)}${x.id===S.me?' ·':''}</div><div class="fine">${esc(x.contact)}</div></td><td data-l="${esc(t('via'))}">${esc(x.via)}</td>
+    <td data-l="${esc(t('roles'))}"><div class="chips">${ROLES.slice().reverse().map(r=>{const dis=prot||((r==='admin'||r==='superadmin')&&!sup);return `<button class="chip${has(x,r)?' on':''}" style="font-size:13px" aria-pressed="${has(x,r)}" data-a="role" data-u="${x.id}" data-v="${r}"${dis?' disabled title="'+esc(t('onlySuper'))+'"':''}>${esc(t('r_'+r))}</button>`}).join('')}</div></td>
+    <td data-l="${esc(t('status'))}">${x.bl?`<span class="badge x">${esc(t('isBlocked'))}</span>`:`<span class="badge o">${esc(t('active'))}</span>`}</td>
+    <td>${x.id!==S.me?`<button class="btn sm${x.bl?'':' bad'}" data-a="block" data-v="${x.id}"${prot?' disabled':''}>${esc(t(x.bl?'unblock':'block'))}</button>`:''}</td></tr>`}).join('')}</tbody></table></div><p class="fine" style="margin:0">${esc(t('onlySuper'))}.${MODE==='demo'?' '+esc(t('demoData')):''}</p></div>`}
+  if(V.tab==='clients')body=vClients(S.orders);
+  if(V.tab==='catalog')body=vCatalog();
+  if(V.tab==='stock')body=vStock();
+  if(V.tab==='settings')body=vSettings();
+  if(V.tab==='audit')body=`<div class="card">${S.audit.slice(0,120).map(a=>`<div class="sm" style="padding:7px 0;border-top:1px solid var(--line)"><span class="fine">${esc(a.at)} · ${esc(a.who)}</span><div>${esc(a.txt)}</div></div>`).join('')}</div>`;
+  return `<div class="wrap">${setupCard(u)}${tabs}${body}</div>`;
+}
+function view(){
+  if(!me())return vLogin();
+  if(V.order){const o=S.orders.find(x=>x.id===V.order);if(o)return vOrder(o)}
+  if(S.cab==='admin')return vAdmin();if(S.cab==='seller')return vSeller();if(S.cab==='warehouse')return `<div class="wrap">${vStock()}</div>`;return vCustomer();
+}
+function modal(){const m=V.modal;if(!m)return '';return `<div class="ov" role="dialog" aria-modal="true" aria-label="${esc(m.title)}"><div class="card dlg stack"><h2>${esc(m.title)}</h2>${m.body}<div class="row">${m.ok?`<button class="btn pri" data-a="mOk">${esc(m.ok)}</button>`:''}<button class="btn" data-a="mClose">${esc(m.ok?t('no'):t('close'))}</button></div></div></div>`}
+/* ---------- render ---------- */
+const app=document.getElementById('app');
+function render(){HOLD=false;
+  const a=document.activeElement,fid=a&&a.id,pos=a&&'selectionStart' in a?(()=>{try{return a.selectionStart}catch(e){return null}})():null,ks={};
+  document.querySelectorAll('[data-ks]').forEach(e=>{ks[e.dataset.ks]=e.scrollTop+','+e.scrollLeft});
+  document.documentElement.lang=S.lang==='qq'?'kaa':S.lang;document.title=coName();
+  VJ={};vjN=0;
+  app.innerHTML=header()+view()+modal();
+  document.querySelectorAll('[data-ks]').forEach(e=>{const v=ks[e.dataset.ks];if(v){const[tp,lf]=v.split(',');e.scrollTop=+tp;e.scrollLeft=+lf}});
+  if(fid){const n=document.getElementById(fid);if(n){n.focus();try{if(pos!=null)n.setSelectionRange(pos,pos)}catch(e){}}}
+  filterModels();paintViz();
+}
+function filterModels(){const g=document.querySelector('.mgrid[data-ks="mg"]'),none=document.getElementById('mqNone');if(!g)return;const q=V.mq.toLowerCase();let n=0;
+  g.querySelectorAll('.mcard').forEach(b=>{const h=!!q&&!b.dataset.q.includes(q);b.hidden=h;if(!h)n++});if(none)none.hidden=n>0}
+let tt;function toast(m,bad){const el=document.getElementById('toast');el.innerHTML=`<div class="toast${bad?' bad':''}">${esc(m)}</div>`;clearTimeout(tt);tt=setTimeout(()=>el.innerHTML='',3200)}
+const guard=ok=>{if(!ok)toast(t('e403'),true);return ok};
+/* ---------- business actions ---------- */
+function move(sku,q,type,o){const s=S.stock[sku]||(S.stock[sku]={q:0,r:0,min:0});s.q=+(s.q+q).toFixed(3);S.moves.unshift({k:kid(),ts:Date.now(),sku,q,type,o:o||'',at:now(),by:me()?me().name:'—'});if(S.moves.length>400)S.moves.length=400;if(s.q-s.r<s.min)notify(usersWith('warehouse'),t('nLow',skuName(sku)))}
+function reserve(o,on){if(o.res===on)return;Object.keys(o.bom).forEach(id=>{const s=S.stock[id];if(s)s.r=+(s.r+(on?1:-1)*o.bom[id]).toFixed(3)});o.res=on}
+function canSet(o,to){const u=me(),cab=S.cab;
+  if(cab==='admin')return isAdm(u);
+  if(cab==='customer')return o.cust===u.id&&((to==='agreed'&&o.st==='quote_sent')||(to==='cancelled'&&['new','assigned','in_work','measure','quote_sent'].includes(o.st)));
+  if(cab==='seller'){if(o.seller!==u.id)return false;if(to==='cancelled')return !['production','ready','done','cancelled'].includes(o.st);return (SELLER_NEXT[o.st]||[]).includes(to)||(o.st==='production'&&to==='ready')||(to==='quote_sent'&&['in_work','measure'].includes(o.st))}
+  if(cab==='warehouse')return o.st==='agreed'&&to==='production';return false}
+function setSt(o,to){
+  if(!guard(canSet(o,to)))return false;
+  if(to==='production'&&o.st==='agreed'){const short=Object.keys(o.bom).filter(id=>(S.stock[id]||{q:0}).q<o.bom[id]);if(short.length){toast(t('short',short.map(skuName).join(', ')),true);return false}
+    reserve(o,false);Object.keys(o.bom).forEach(id=>move(id,-o.bom[id],'−',o.id))}
+  if(to==='agreed')reserve(o,true);
+  if(to==='cancelled'||(o.st==='agreed'&&to!=='production'&&to!=='agreed'))reserve(o,false);
+  const from=o.st;o.st=to;o.hist.push({st:to,at:now(),by:me().name});
+  log(o.id+': '+t('st_'+from)+' → '+t('st_'+to));
+  if(o.cust)notify(o.cust,t('nStatus',o.id,t('st_'+to)));
+  if(o.seller&&o.seller!==S.me)notify(o.seller,t('nStatus',o.id,t('st_'+to)));
+  if(to==='agreed')notify(usersWith('warehouse'),t('nAgreed',o.id));
+  return true}
+// read a picked image, shrink it to max px on its long side
+function readImg(file,max,png,cb){if(!file)return;const r=new FileReader();r.onload=()=>{const img=new Image();img.onload=()=>{const sc=Math.min(1,max/Math.max(img.width,img.height)),cv=document.createElement('canvas');cv.width=Math.round(img.width*sc);cv.height=Math.round(img.height*sc);cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);
+    cb(png?cv.toDataURL('image/png'):cv.toDataURL('image/jpeg',.82))};img.onerror=()=>toast(t('photoErr'),true);img.src=r.result};r.onerror=()=>toast(t('photoErr'),true);r.readAsDataURL(file)}
+function setPhoto(file){readImg(file,1000,false,u=>{const d=V.draft;d.photo=u;d.pid='p'+Date.now();d.corners=[[.3,.14],[.7,.14],[.7,.88],[.3,.88]];render()})}
+function generate(n,f){
+  const d=V.draft,it=item(n);f=it?finFor(it,f||d.finish):f;V.busy={p:0};render();composite(d,n,f,900).catch(()=>{});
+  const iv=setInterval(()=>{V.busy.p+=10;
+    if(V.busy.p>=100){clearInterval(iv);V.busy=null;d.gens.push({m:+n,f,at:now()});if(d.gens.length>6){d.gens.shift();if(d.sel>=0)d.sel--}d.cur=d.gens.length-1;setModel(d,n,f);V.ba=50;render();return}
+    const b=document.getElementById('busyBar'),s=document.getElementById('busySt');if(b)b.style.width=V.busy.p+'%';if(s)s.textContent=t('stages')[Math.min(3,Math.floor(V.busy.p/25))]},90)}
+// the picture opens in a window: long-press (phone) or the button saves it; works where scripted downloads are blocked
+function download(d,n,f){const it=item(n);composite(d,n,f,1600).then(cv=>{let u;try{u=cv.toDataURL('image/jpeg',.9)}catch(e){toast(t('dlErr'),true);return}const fn=(coName()+'-'+(it?it.code:n)).replace(/[^\w-]+/g,'_')+'.jpg';
+  const inClaude=!!(window.claude&&window.claude.use);DLI={u,fn};if(inClaude&&!DLNS)window.claude.use('downloads').then(x=>{DLNS=x}).catch(()=>{});
+  V.modal={title:t('dl'),body:`<img src="${u}" alt="${esc(mName(it))}" style="width:100%;border-radius:10px;display:block"><p class="fine" style="margin:0">${esc(t('dlHint'))}</p>${inClaude?`<button class="btn pri" data-a="saveImg">${esc(t('dl'))}</button>`:`<a class="btn pri" href="${u}" download="${esc(fn)}">${esc(t('dl'))}</a>`}`};render()}).catch(()=>toast(t('dlErr'),true))}
+// inside Claude the file goes through its downloads capability; elsewhere the plain link above saves it
+let DLI=null,DLNS=null;
+async function saveImg(){if(!DLI)return;const{u,fn}=DLI;try{const dl=DLNS||await window.claude.use('downloads');if(!dl){toast(t('dlHint'));return}const b=atob(u.split(',')[1]),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);await dl.save({filename:fn,data:new Blob([a],{type:'image/jpeg'})})}catch(e){if(!e||e.code!=='declined')toast(t('dlHint'))}}
+const findGen=(d,m,f)=>d.gens.findIndex(g=>g.m===+m&&g.f===f);
+const A={
+  lang:(v)=>{S.lang=v;save()},
+  auth:(v)=>{const list=S.users.filter(u=>v==='Google'?u.via!=='Telegram':u.via==='Telegram');
+    V.modal={title:t('pickAcc')+' · '+v,body:`<div class="stack" style="gap:8px">${list.map(u=>`<button class="btn" style="justify-content:space-between" data-a="loginAs" data-v="${u.id}"><span>${esc(u.name)}</span><span class="sm mute">${u.roles.map(r=>esc(t('r_'+r))).join(', ')}</span></button>`).join('')}
+    ${v==='Telegram'?`<div class="row"><input class="i" style="flex:1" id="newName" placeholder="${esc(t('yourName'))}" aria-label="${esc(t('yourName'))}"><button class="btn pri" data-a="newClient">${esc(t('newClient'))}</button></div>`:''}</div><p class="fine" style="margin:0">${esc(t('demoNote'))}</p>`}},
+  loginAs:(v)=>{const u=S.users.find(x=>x.id===v);if(u.bl){toast(t('blocked'),true);return}enter(u);log(t('logIn')+u.name+' → '+t('r_'+S.cab));save()},
+  join:()=>{if(MODE!=='staff'||!ME)return;const n=(document.getElementById('jN').value||'').trim(),c=(document.getElementById('jC').value||'').trim();if(!n){toast(t('needName'),true);return}
+    let u=S.users.find(x=>x.id===ME.id);if(!u){u={id:ME.id,name:n,contact:c||'—',via:'Claude',roles:ME.owner?['superadmin','seller']:['customer'],bl:false,seen:0};S.users.push(u)}else{u.name=n;if(c)u.contact=c}
+    enter(u);log(t('logIn')+n+' → '+t('r_'+S.cab));if(!ME.owner)notify(usersWith('superadmin').concat(usersWith('admin')),t('logIn')+n);save()},
+  initDb:()=>{if(MODE!=='staff'||!ME||!ME.owner||!PUBNONE)return;const b=base();S.cat=b.cat;S.set=Object.assign(b.set,{});S.nid=b.nid;S.stock=Object.assign(b.stock,S.stock);PUBNONE=false;save()},
+  reconnect:()=>{if(MODE!=='staff')return;SLOW=false;watch()},
+  cliGo:()=>{V.modal={title:t('cliStart'),ok:t('cliStart'),body:`<p class="sm" style="margin:0">${esc(t('cliP'))}</p><label class="f">${esc(t('yourName'))}<input class="i" id="cN" autocomplete="name"></label><label class="f">${esc(t('phone'))}<input class="i" id="cT" inputmode="tel" autocomplete="tel"></label>`,
+    onOk:()=>{const n=document.getElementById('cN').value.trim(),c=document.getElementById('cT').value.trim();if(!n){toast(t('needName'),true);return false}const u={id:'c'+kid(),name:n,contact:c,via:'Telegram',roles:['customer'],bl:false};S.users=[u];enter(u);save();return true}}},
+  newOrd:()=>{if(!guard(S.cab==='seller'||isAdm(me())))return;
+    const opts=['int','ent'].map(tp=>{const ms=ofType(tp);return ms.length?`<optgroup label="${esc(t(tp))}">${ms.map(m=>`<option value="${m.id}">${esc(m.code)} · ${esc(t('sy_'+m.style))} — ${esc(money(m.price))}</option>`).join('')}</optgroup>`:''}).join('');
+    V.modal={title:t('newOrdT'),ok:t('saveBtn'),body:`<p class="sm" style="margin:0">${esc(t('newOrdP'))}</p>
+    <label class="f">${esc(t('cliName'))}<input class="i" id="noN" autocomplete="off"></label>
+    <label class="f">${esc(t('cliTel'))}<input class="i" id="noT" inputmode="tel" autocomplete="off" placeholder="90 123 45 67"></label>
+    <label class="f">${esc(t('product'))}<select class="i" id="noM">${opts}</select></label>
+    <label class="f">${esc(t('finish'))}<select class="i" id="noF"><option value="">${esc(t('defFin'))}</option>${FIN.map(F=>`<option value="${F.id}">${esc(t('f_'+F.id))}</option>`).join('')}</select></label>
+    <label class="f">${esc(t('address'))}<input class="i" id="noA" autocomplete="off"></label>
+    <label class="f">${esc(t('comment'))}<textarea class="i" id="noC" style="min-height:70px"></textarea></label>`,onOk:saveNewOrd}},
+  howHide:()=>{HOWH=true;lsSet(HOWK,1)},howShow:()=>{HOWH=false;lsSet(HOWK,0);window.scrollTo(0,0)},
+  imp:()=>{if(!guard(S.cab==='seller'||isAdm(me())))return;V.modal={title:t('importTg'),ok:t('importTg'),body:`<p class="sm" style="margin:0">${esc(t('importP'))}</p><textarea class="i" id="impT" style="min-height:160px" aria-label="${esc(t('importTg'))}"></textarea>`,onOk:()=>doImport((document.getElementById('impT')||{}).value||'')}},
+  newClient:()=>{const n=(document.getElementById('newName').value||'').trim();if(!n){toast(t('needName'),true);return}const id='u'+(Date.now()%1e7);S.users.push({id,name:n,contact:'@'+n.toLowerCase().replace(/[^a-zа-я0-9]+/gi,'_').slice(0,16),via:'Telegram',roles:['customer'],bl:false});log(t('logReg')+n);A.loginAs(id)},
+  logout:()=>{S.me=null;S.cab=null;V.order=null;V.notesOpen=false;save()},
+  notes:()=>{V.notesOpen=!V.notesOpen;if(!V.notesOpen){const u=me();if(MODE==='staff'){if(u)u.seen=Math.max(u.seen||0,...S.notes.filter(n=>n.to===u.id).map(n=>n.ts||0))}else S.notes.forEach(n=>{if(n.to===S.me)n.rd=true})}save()},
+  tab:(v)=>{V.tab=v;V.order=null;V.filter='all';V.q='';if(v==='design'&&!V.draft)V.draft=newDraft()},
+  type:(v)=>{const d=V.draft;if(d.type===v)return;const n=newDraft(v);['photo','pid','corners','wish','meas','contactName','contactTel','address','comment','pay','inst','dem'].forEach(k=>n[k]=d[k]);V.draft=n;V.mser='all';V.mq=''},
+  model:(v)=>{setModel(V.draft,v)},mser:(v)=>{V.mser=v},fin:(v)=>{V.draft.finish=v},
+  cfg:(v)=>{V.draft.cfg=v},hs:(v)=>{V.draft.hingeSide=v},open:(v)=>{V.draft.open=v},cas:(v)=>{V.draft.cas=+v},handle:(v)=>{V.draft.handle=v},lock:(v)=>{V.draft.lock=v},meas:(v)=>{V.draft.meas=v},pay:(v)=>{V.draft.pay=v},
+  tog:(v)=>{V.draft[v]=!V.draft[v]},
+  fix:(v)=>{const c=calc(V.draft),e=c.errs.concat(c.warns)[+v];if(e&&e.fix)Object.assign(V.draft,e.fix.patch)},
+  rmPhoto:()=>{V.draft.photo=null;V.draft.pid=null},
+  step:(v)=>{const d=V.draft,c=calc(d);if(+v===3&&c.errs.length){toast(t('fixFirst'),true);return}
+    if(+v===3&&d.gens.length){let i=findGen(d,d.model,d.finish);if(i<0){d.gens.push({m:d.model,f:d.finish,at:now()});if(d.gens.length>6){d.gens.shift();if(d.sel>=0)d.sel--}i=d.gens.length-1}d.cur=i}
+    V.step=+v;window.scrollTo(0,0)},
+  gen:()=>{generate(V.draft.model,V.draft.finish);return 'skip'},
+  genFin:(v)=>{const d=V.draft,i=findGen(d,d.model,v);if(i>=0){d.cur=i;setModel(d,d.model,v);return}generate(d.model,v);return 'skip'},
+  pickGen:(v)=>{const d=V.draft;d.cur=+v;const g=d.gens[d.cur];setModel(d,g.m,g.f)},
+  like:()=>{const d=V.draft;d.sel=d.cur;toast(t('liked'))},
+  compare:()=>{V.modal={title:t('pickCmp'),body:modelGrid(V.draft,ofType(V.draft.type),'addVar')}},
+  addVar:(v)=>{V.modal=null;const d=V.draft,it=item(v),f=it?finFor(it,d.finish):d.finish,i=findGen(d,v,f);if(i>=0){d.cur=i;setModel(d,v,f);return}generate(+v,f);return 'skip'},
+  saveImg:()=>{saveImg();return 'skip'},
+  dl:()=>{const o=V.order&&S.orders.find(x=>x.id===V.order),d=o?o.design:V.draft,g=o?{m:d.model,f:d.finish}:(d.gens[d.cur]||{m:d.model,f:d.finish});download(d,g.m,g.f);return 'skip'},
+  submit:()=>{const d=V.draft,c=calc(d),u=me();if(c.errs.length){toast(t('fixFirst'),true);return}if(!d.contactName.trim()){toast(t('needName'),true);return}
+    const seller=S.cab==='seller',no=MODE==='client'?cliNo():nextNo(),o=mkOrder(d,seller?null:u.id,no,seller?'in_work':'new',seller?u.id:null);S.orders.push(o);
+    log(no+': '+t('st_new')+' — '+prodName(o.design)+', '+money(o.est));notify(usersWith('admin').concat(usersWith('superadmin')),t('nNew',no));
+    V.draft=newDraft(d.type);if(!seller){V.draft.contactName=u.name;V.draft.contactTel=u.contact}V.step=1;V.tab='mine';V.order=no;window.scrollTo(0,0);toast(MODE==='client'?t('toShopT'):t('sent',no));save()},
+  openOrder:(v)=>{V.order=v;window.scrollTo(0,0)},closeOrder:()=>{V.order=null},
+  setSt:(v)=>{const o=S.orders.find(x=>x.id===V.order);if(setSt(o,v))save()},
+  admSt:()=>{const o=S.orders.find(x=>x.id===V.order),v=document.getElementById('admSt').value;if(v!==o.st&&setSt(o,v))save()},
+  sendQuote:()=>{const o=S.orders.find(x=>x.id===V.order),p=+document.getElementById('qP').value,dc=Math.max(0,Math.min(50,+document.getElementById('qD').value||0));
+    if(!guard(S.cab==='seller'&&o.seller===S.me&&p>0))return;o.quote={price:p,disc:dc,pend:dc>S.set.discLimit};
+    if(o.quote.pend){notify(usersWith('admin').concat(usersWith('superadmin')),t('nDisc',o.id,dc));log(o.id+': '+t('nDisc',o.id,dc));toast(t('discReq',S.set.discLimit));save();return}
+    if(setSt(o,'quote_sent'))save()},
+  approveDisc:()=>{const o=S.orders.find(x=>x.id===V.order);if(!guard(isAdm(me())))return;o.quote.pend=false;log(o.id+': '+t('approveDisc')+' '+o.quote.disc+'%');if(['in_work','measure'].includes(o.st)){o.st='quote_sent';o.hist.push({st:'quote_sent',at:now(),by:me().name});if(o.cust)notify(o.cust,t('nStatus',o.id,t('st_quote_sent')))}if(o.seller)notify(o.seller,t('nStatus',o.id,t('st_quote_sent')));save()},
+  pickOrder:(v)=>{const o=S.orders.find(x=>x.id===v);if(setSt(o,'production'))save()},
+  comment:()=>{const o=S.orders.find(x=>x.id===V.order),tx=(document.getElementById('comTxt').value||'').trim();if(!tx)return;const int=!!(document.getElementById('comInt')||{}).checked;o.com.push({by:me().name,txt:tx,int,at:now()});
+    if(!int){if(S.cab==='customer'){if(o.seller)notify(o.seller,o.id+': '+tx.slice(0,60))}else if(o.cust)notify(o.cust,o.id+': '+tx.slice(0,60))}save()},
+  role:(v,el)=>{const u=me(),x=S.users.find(y=>y.id===el.dataset.u),sup=has(u,'superadmin');
+    if(!guard(isAdm(u)&&(sup||((v!=='admin'&&v!=='superadmin')&&!isAdm(x)))))return;
+    if(has(x,v)){if(v==='superadmin'&&usersWith('superadmin').length<=1){toast(t('lastSuper'),true);return}x.roles=x.roles.filter(r=>r!==v);if(!x.roles.length)x.roles=['customer']}else{x.roles.push(v);if(MODE==='staff'&&v!=='customer')x.roles=x.roles.filter(r=>r!=='customer')}
+    log(t('roleChanged',x.name,x.roles.map(r=>t('r_'+r)).join(', ')));if(x.id===S.me&&!cabsOf(x).includes(S.cab))S.cab=cabsOf(x)[0];save()},
+  block:(v)=>{const u=me(),x=S.users.find(y=>y.id===v);if(!guard(isAdm(u)&&(has(u,'superadmin')||!isAdm(x))))return;x.bl=!x.bl;log((x.bl?t('block'):t('unblock'))+': '+x.name);save()},
+  invite:()=>{if(MODE==='staff'){V.modal={title:t('invite'),body:`<p style="margin:0">${esc(t('inviteStaffP'))}</p>`};return}V.modal={title:t('invite'),ok:t('invite'),body:`<label class="f">${esc(t('name'))}<input class="i" id="invN"></label><label class="f">${esc(t('phone'))} / Email<input class="i" id="invC"></label><label class="f">${esc(t('roles'))}<select class="i" id="invR">${['seller','warehouse'].concat(has(me(),'superadmin')?['admin']:[]).map(r=>`<option value="${r}">${esc(t('r_'+r))}</option>`).join('')}</select></label>`,
+    onOk:()=>{const n=document.getElementById('invN').value.trim(),c=document.getElementById('invC').value.trim(),r=document.getElementById('invR').value;if(!n){toast(t('needName'),true);return false}S.users.push({id:'u'+(Date.now()%1e7),name:n,contact:c||'—',via:c.includes('@')&&!c.startsWith('@')?'Email':'Telegram',roles:[r],bl:false});log(t('invite')+': '+n+' → '+t('r_'+r));save();return true}}},
+  receipt:(v)=>{const q=+document.getElementById('rq-'+v).value;if(!guard(S.cab==='warehouse'||isAdm(me())))return;if(!(q>0))return;move(v,q,t('receipt'));log(t('receipt')+': '+skuName(v)+' +'+q);save()},
+  invent:(v)=>{const el=document.getElementById('rq-'+v),q=+el.value;if(!guard(S.cab==='warehouse'||isAdm(me())))return;if(el.value===''||q<0)return;const s=S.stock[v],dlt=+(q-s.q).toFixed(3);if(dlt)move(v,dlt,t('inventory'));log(t('inventory')+': '+skuName(v)+' '+s.q+' ('+(dlt>=0?'+':'')+dlt+')');save()},
+  filter:(v)=>{V.filter=v},
+  mtype:(v)=>{V.mtype=v},mopen:(v)=>{V.mopen=V.mopen===+v?null:+v},
+  addModel:(v)=>{if(!guard(isAdm(me())))return;const id=++S.nid,ent=v==='ent',m={id,code:(ent?'F-':'D-')+((ent?200:100)+id),type:ent?'ent':'int',ser:ent?'metal':'modern',style:ent?'mflat':'flat',fin:ent?'graphite':'white',price:ent?4000000:1200000,photo:null,pv:0,hid:false};
+    S.cat.models.push(m);S.stock['m:'+id]={q:0,r:0,min:2};V.mopen=id;log(t('addModel')+': '+m.code);save();toast(t('saved'))},
+  rmMPhoto:(v)=>{const it=item(v);if(!guard(isAdm(me())&&!!it))return;it.photo=null;it.pv=Date.now();log(t('catalog')+': '+it.code+' · '+t('mPhotoRm'));save()},
+  delModel:(v)=>{const it=item(v);if(!guard(isAdm(me())&&!!it))return;V.modal={title:t('delModel'),ok:t('yes'),body:`<p style="margin:0">${esc(t('delQ',it.code))}</p>`,onOk:()=>{
+    if(!it.hid&&!ofType(it.type).some(m=>m.id!==it.id)){toast(t('mustModel'),true);return true}
+    if(S.orders.some(o=>o.design.model===it.id)){it.hid=true;log(t('catalog')+': '+it.code+' · '+t('hiddenM'));toast(t('usedHid'))}
+    else{S.cat.models=S.cat.models.filter(m=>m.id!==it.id);delete S.stock['m:'+it.id];log(t('deleted')+': '+it.code);toast(t('deleted'))}
+    save();return true}}},
+  setup:()=>{const u=me();if(!guard(isAdm(u)))return;const val=id=>((document.getElementById(id)||{}).value||'').trim(),st=S.set,ch=[];
+    const ph=fmtTel(val('suP')),ci=val('suC');if(ph!==st.phone){ch.push('phone '+(st.phone||'—')+' → '+(ph||'—'));st.phone=ph}if(ci!==st.city){ch.push('city '+(st.city||'—')+' → '+(ci||'—'));st.city=ci}
+    if(has(u,'superadmin')&&document.getElementById('suT')){let tg=val('suT');if(tg&&!/^[@+\d]/.test(tg))tg='@'+tg;if(tg!==st.tg){ch.push('tg '+(st.tg||'—')+' → '+(tg||'—'));st.tg=tg}}
+    if(ch.length){log(t('settings')+': '+ch.join(', '));save()}V.setupHide=true;toast(t('saved'))},
+  setupHide:()=>{V.setupHide=true},
+  rmLogo:()=>{if(!guard(isAdm(me())))return;S.set.logo=null;log(t('settings')+': '+t('logoRm'));save()},
+  reset:()=>{V.modal={title:t('reset'),ok:t('yes'),body:`<p style="margin:0">${esc(t('resetQ'))}</p>`,onOk:()=>{const lg=S.lang,keep={co:S.set.co,phone:S.set.phone,city:S.set.city,tg:S.set.tg,logo:S.set.logo};try{localStorage.removeItem(KEY)}catch(e){}seed();S.lang=lg;Object.assign(S.set,keep);V=V0();V.draft=newDraft();save();return true}}},
+  mOk:()=>{if(V.modal&&V.modal.onOk&&V.modal.onOk()===false)return 'skip';V.modal=null},mClose:()=>{V.modal=null},
+};
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-tg]');if(!a)return;const o=S.orders.find(x=>x.id===a.dataset.tg);if(o&&MODE==='client'&&!o.tg){o.tg=true;save();setTimeout(render,400)}},true);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const f=A[b.dataset.a];if(!f)return;e.preventDefault();if(f(b.dataset.v,b)!=='skip')render()});
+document.addEventListener('change',e=>{const el=e.target,f=el.dataset.f;if(!f)return;const v=el.value;
+  if(f==='photo'){setPhoto(el.files&&el.files[0]);return}
+  if(f==='cab'){S.cab=v;V.order=null;V.filter='all';V.q='';V.tab=v==='customer'?'design':v==='admin'?'orders':v==='seller'?'mine':null;V.step=1;V.draft=V.draft||newDraft();save();render();return}
+  if(f==='assign'){const o=S.orders.find(x=>x.id===el.dataset.o);if(!guard(isAdm(me())))return;o.seller=v||null;if(v){if(o.st==='new'){o.st='assigned';o.hist.push({st:'assigned',at:now(),by:me().name})}notify(v,t('nAssigned',o.id));if(o.cust)notify(o.cust,t('nStatus',o.id,t('st_assigned')))}log(o.id+': '+t('seller')+' → '+(v?uname(v):t('unassigned')));save();render();return}
+  if(f==='cat'){if(!guard(isAdm(me())))return;const p=el.dataset.p.split('.');let o=S.cat;for(let i=0;i<p.length-1;i++)o=o[p[i]];const k=p[p.length-1],old=o[k],nv=p[0]==='fk'?+String(v).replace(',','.'):digits(v);
+    if(!(nv>=0)||(p[0]==='fk'&&!(nv>0))){render();return}o[k]=nv;log(t('catalog')+': '+el.dataset.p+' '+(old??'—')+' → '+nv);save();render();toast(t('saved'));return}
+  if(f==='mdl'){if(!guard(isAdm(me())))return;const it=item(el.dataset.id),k=el.dataset.k;if(!it)return;const old=it[k];let nv=v;
+    if(k==='price'){nv=digits(v);if(!(nv>=0)){render();return}}
+    else if(k==='code'){nv=v.trim();if(!nv){render();return}}
+    else if(k==='hid'){nv=el.checked;if(nv&&!ofType(it.type).some(m=>m.id!==it.id)){toast(t('mustModel'),true);render();return}}
+    else if(k==='style'&&!STY[it.type].includes(v))return;
+    it[k]=nv;log(t('catalog')+': '+it.code+' · '+t({fin:'defFin',ser:'series',hid:'hiddenM'}[k]||k)+': '+old+' → '+nv);save();render();toast(t('saved'));return}
+  if(f==='mphoto'){if(!guard(isAdm(me())))return;const it=item(el.dataset.id);if(!it)return;readImg(el.files&&el.files[0],900,false,u=>{it.photo=u;it.pv=Date.now();log(t('catalog')+': '+it.code+' · '+t('mPhotoAdd'));save();render()});return}
+  if(f==='logo'){if(!guard(isAdm(me())))return;readImg(el.files&&el.files[0],480,true,u=>{S.set.logo=u;log(t('settings')+': '+t('logoAdd'));save();render()});return}
+  if(f==='co'){if(!guard(isAdm(me())))return;const k=el.dataset.p;if(k==='tg'&&!guard(has(me(),'superadmin')))return;const old=S.set[k];S.set[k]=k==='phone'?fmtTel(v):v.trim();if(k==='co'&&!S.set.co)S.set.co='Proyom';log(t('settings')+': '+k+' '+(old||'—')+' → '+(S.set[k]||'—'));save();render();toast(t('saved'));return}
+  if(f==='set'){if(!guard(isAdm(me())))return;const k=el.dataset.p,old=S.set[k],nv=+v;if(!(nv>=0)){render();return}S.set[k]=nv;log(t('settings')+': '+k+' '+old+' → '+nv);save();toast(t('saved'));return}
+  if(['W','H','wall'].includes(f)){V.draft[f]=Math.max(0,Math.round(+v||0));setTimeout(render,0)}
+});
+document.addEventListener('input',e=>{const el=e.target,f=el.dataset.f;if(!f)return;
+  if(f==='ba'){V.ba=+el.value;const a=document.getElementById('baAfter');if(a)a.style.clipPath=`inset(0 0 0 ${V.ba}%)`;return}
+  if(f==='q'){V.q=el.value;render();return}
+  if(f==='mq'){V.mq=el.value;filterModels();return}
+  if(['wish','contactName','contactTel','address','comment'].includes(f))V.draft[f]=el.value;
+});
+/* corners drag */
+let drag=null;
+document.addEventListener('pointerdown',e=>{const h=e.target.closest('.h');if(!h)return;e.preventDefault();drag={i:+h.dataset.h,box:document.getElementById('cshot').getBoundingClientRect()};h.setPointerCapture&&h.setPointerCapture(e.pointerId)});
+function moveCorner(i,x,y){const d=V.draft;d.corners[i]=[Math.min(1,Math.max(0,x)),Math.min(1,Math.max(0,y))];const h=document.querySelector(`.h[data-h="${i}"]`);if(h){h.style.left=d.corners[i][0]*100+'%';h.style.top=d.corners[i][1]*100+'%'}const p=document.getElementById('cpoly');if(p)p.setAttribute('points',d.corners.map(c=>c[0]*1000+','+c[1]*1000).join(' '))}
+document.addEventListener('pointermove',e=>{if(!drag)return;moveCorner(drag.i,(e.clientX-drag.box.left)/drag.box.width,(e.clientY-drag.box.top)/drag.box.height)});
+document.addEventListener('pointerup',()=>{drag=null});
+document.addEventListener('keydown',e=>{const h=e.target.closest&&e.target.closest('.h');if(h){const i=+h.dataset.h,c=V.draft.corners[i],s=.01,m={ArrowLeft:[-s,0],ArrowRight:[s,0],ArrowUp:[0,-s],ArrowDown:[0,s]}[e.key];if(m){e.preventDefault();moveCorner(i,c[0]+m[0],c[1]+m[1])}}
+  if(e.key==='Escape'&&V.modal){V.modal=null;render()}});
+/* ---------- start: everything is in this file, no network needed ---------- */
+ROOMCV=makeRoom();ROOMURL=ROOMCV.toDataURL('image/jpeg',.85);
+if(MODE==='demo')load();else blank((lsGet(PREF)||lsGet(CKEY)||{}).lang);
+V.draft=newDraft();HERO=newDraft('int');{const hm=ofType('int').find(m=>m.style==='gs')||ofType('int')[0];if(hm)setModel(HERO,hm.id)}
+if(MODE==='demo'&&S.me){const u=me();if(!u||u.bl){S.me=null}else{if(!cabsOf(u).includes(S.cab))S.cab=cabsOf(u)[0];V.tab=S.cab==='customer'?'design':S.cab==='admin'?'orders':S.cab==='seller'?'mine':null;if(S.cab==='customer'){V.draft.contactName=u.name;V.draft.contactTel=u.contact}}}
+// when the page is reloaded by a new version, put back the open tab, step and unsent draft
+const HOT=window.claude&&window.claude.hot;
+function boot(h){HOTV=(h&&h.v)||null;if(MODE==='site'){startClient();return}if(MODE==='demo')applyHot();render();if(MODE==='wait')connect()}
+if(HOT&&HOT.snapshot)HOT.snapshot(()=>({v:{tab:V.tab,step:V.step,draft:V.draft,order:V.order,mser:V.mser,mq:V.mq,mtype:V.mtype,ba:V.ba}}));
+if(HOT&&HOT.ready)HOT.ready(boot);else boot((HOT&&HOT.data)||{});
+}
+</script>
+</body>
+</html>
